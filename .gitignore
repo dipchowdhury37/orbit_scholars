@@ -1,0 +1,27 @@
+﻿# Operating System Files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Environment & Secrets (Precautionary)
+.env
+.env.*
+*.local
+
+# Editor & IDE Directories
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Development & Helper Files
+.agents/
+*.log
+*.ps1
+*.zip
+*.xlsx
+*.xls
+*.csv

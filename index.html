@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Orbit Scholar's — Offline Academic Excellence Class 6 to 12</title>
+  <meta name="description" content="Orbit Scholar's is a premier offline academic coaching center for students of Class 6 through Class 12. Check batch exam results and explore offline courses.">
+  
+  <!-- Google Fonts: Editorial Grotesk & Modern Geometric -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  
+  <!-- GSAP Animation Engine -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  
+  <!-- Lottie Animation Engine & Data (Offline & Local) -->
+  <script src="assets/lottie.min.js"></script>
+  <script src="assets/brain-data.js"></script>
+  
+  <link rel="stylesheet" href="styles.css?v=6">
+</head>
+<body class="hero-active">
+
+  <!-- 6-COLUMN CURTAIN OVERLAY (ICEBERG SIGNATURE STAGGERED WIPE TRANSITION) -->
+  <div class="curtain-overlay" id="curtainOverlay">
+    <div class="curtain-column"></div>
+    <div class="curtain-column"></div>
+    <div class="curtain-column"></div>
+    <div class="curtain-column"></div>
+    <div class="curtain-column"></div>
+    <div class="curtain-column"></div>
+  </div>
+
+  <!-- VERTICAL GRID GUIDELINES (ICEBERG SIGNATURE) -->
+  <div class="vertical-lines">
+    <div class="vertical-line"></div>
+    <div class="vertical-line"></div>
+    <div class="vertical-line"></div>
+    <div class="vertical-line"></div>
+    <div class="vertical-line"></div>
+    <div class="vertical-line"></div>
+    <div class="vertical-line"></div>
+  </div>
+
+  <!-- Canvas background for subject planets solar system (BASE LAYER) -->
+  <canvas id="orbitalCanvas"></canvas>
+
+  <!-- LIQUID GLASS FROSTED SHADE OVERLAY (SECOND LAYER) -->
+  <div class="liquid-glass-shade" id="liquidGlassShade"></div>
+
+  <!-- VERTICAL SIDE ACTION BUTTON (ICEBERG SIGNATURE) -->
+  <div class="vertical-button" id="verticalSideBtn">
+    <a href="#coursesSection" class="vertical-button-link" id="verticalSideLink">
+      <div class="vertical-button-inner">
+        <span>Offline Admissions</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+          <polyline points="12 5 19 12 12 19"></polyline>
+        </svg>
+      </div>
+    </a>
+  </div>
+
+  <div class="app-container">
+    
+    <!-- Editorial Minimal Header -->
+    <header class="site-header" id="mainHeader">
+      <div class="header-inner">
+        <!-- Logo -->
+        <a href="#" class="brand-logo" id="logoBtn" title="Orbit Scholar's">
+          <div class="brand-animated-logo" id="brainLottie" aria-label="Brain Loading Animation"></div>
+          <span class="brand-title">ORBIT <span>SCHOLAR'S</span></span>
+        </a>
+
+        <!-- Header Nav Coordinates -->
+        <ul class="header-nav">
+          <li><a href="#" id="navExistingBtn"><span class="nav-idx">01 //</span> Results Portal</a></li>
+          <li><a href="#" id="navNewBtn"><span class="nav-idx">02 //</span> Explore Courses</a></li>
+          <li><a href="#mentorsSection" id="navMentorsLink"><span class="nav-idx">03 //</span> Mentors</a></li>
+          <li><a href="#contactSection" id="navContactLink"><span class="nav-idx">04 //</span> Campus & Contact</a></li>
+        </ul>
+
+        <!-- Header Actions -->
+        <div class="header-actions">
+          <button class="theme-toggle-btn" id="themeToggleBtn" aria-label="Toggle Dark / Light Theme" title="Toggle Theme">
+            <svg class="theme-sun-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+            <svg class="theme-moon-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </button>
+
+          <!-- Celestial Audio Ambient Toggle -->
+          <button class="theme-toggle-btn audio-toggle-btn" id="ambientAudioBtn" title="Toggle Celestial Audio (Sound Effects)" aria-label="Toggle Celestial Audio">
+            <svg class="audio-on-icon" style="display:none;" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            </svg>
+            <svg class="audio-off-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <line x1="23" y1="9" x2="17" y2="15"></line>
+              <line x1="17" y1="9" x2="23" y2="15"></line>
+            </svg>
+          </button>
+
+          <!-- Contact CTA -->
+          <button class="header-contact-btn" id="headerContactBtn">
+            <span>Inquire Admission</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- SECTION 1: HERO / ENTRY SELECTION VIEW -->
+    <main class="hero-selection-section" id="heroView">
+      <div class="hero-modal-card">
+        
+        <!-- Badge -->
+        <div class="modal-badge-wrapper">
+          <span class="center-tag">
+            <svg width="8" height="8" viewBox="0 0 8 8" fill="#10B981"><circle cx="4" cy="4" r="4"/></svg>
+            Academic Coaching • Class 6 – 12
+          </span>
+        </div>
+
+        <!-- Headline -->
+        <div class="modal-header-text">
+          <h1 class="welcome-heading">Welcome to Orbit <span>Scholar's</span></h1>
+          <p class="welcome-subtext">Choose your pathway to enter the academic portal.</p>
+        </div>
+
+        <!-- 2 Selection Cards -->
+        <div class="cards-grid">
+          
+          <!-- Card 1: Existing Student -->
+          <div class="option-card existing-card" id="existingStudentCard" role="button" tabindex="0">
+            <div class="card-top-row">
+              <span class="card-number">[ 01 ]</span>
+              <div class="card-icon-box">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                  <line x1="16" y1="13" x2="8" y2="13"></line>
+                  <line x1="16" y1="17" x2="8" y2="17"></line>
+                  <polyline points="10 9 9 9 8 9"></polyline>
+                </svg>
+              </div>
+            </div>
+
+            <div class="card-body">
+              <span class="card-type-badge">Batch Results Leaderboard</span>
+              <h2 class="card-title">Existing Student</h2>
+              <p class="card-desc">Check your latest weekly exam results, batch rankings, and subject analytics.</p>
+            </div>
+
+            <div class="card-cta">
+              <span class="cta-text">Enter Results Portal</span>
+              <svg class="cta-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Card 2: New Student -->
+          <div class="option-card new-card" id="newStudentCard" role="button" tabindex="0">
+            <div class="card-top-row">
+              <span class="card-number">[ 02 ]</span>
+              <div class="card-icon-box">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                  <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+                </svg>
+              </div>
+            </div>
+
+            <div class="card-body">
+              <span class="card-type-badge">Admissions Open 2026</span>
+              <h2 class="card-title">New Student</h2>
+              <p class="card-desc">Explore offline courses, teaching methodology, campus details, and offline enrollment.</p>
+            </div>
+
+            <div class="card-cta">
+              <span class="cta-text">Discover Orbit Scholar's</span>
+              <svg class="cta-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Footer Coordinates -->
+        <div class="hero-modal-footer">
+          <span>Academic Programs</span>
+          <span class="dot">•</span>
+          <span>Weekly Assessments</span>
+          <span class="dot">•</span>
+          <span>Class 6 – 12</span>
+          <span class="dot">•</span>
+          <span>Offline Coaching</span>
+        </div>
+
+        <!-- Scroll Cue to Mentors -->
+        <div class="hero-scroll-wrapper">
+          <a href="#mentorsSection" class="hero-scroll-btn" id="heroScrollBtn" aria-label="Scroll down to Meet Our Mentors">
+            <span class="scroll-tag">Faculty Lineup</span>
+            <span class="scroll-label">Meet Our Mentors</span>
+            <svg class="scroll-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </main>
+
+    <!-- SECTION: MEET OUR MENTORS (CINEMATIC HORIZONTAL VERTICAL PANELS) -->
+    <section class="mentors-section" id="mentorsSection" aria-label="Meet Our Mentors">
+      <div class="mentors-container">
+        
+        <!-- Minimal Editorial Header -->
+        <div class="mentors-header">
+          <div class="mentors-eyebrow-row">
+            <span class="center-tag">
+              <svg width="8" height="8" viewBox="0 0 8 8" fill="#10B981"><circle cx="4" cy="4" r="4"/></svg>
+              Our Faculty
+            </span>
+            <span class="mentors-count-badge">[ 06 Specialists • Classes 6–12 ]</span>
+          </div>
+          <h2 class="mentors-title">Meet Our Mentors</h2>
+          <p class="mentors-subtitle">Guiding students with knowledge, discipline and dedication.</p>
+        </div>
+
+        <!-- Mentors Interactive Gallery Container -->
+        <div class="mentors-gallery-wrapper">
+          <div class="mentors-gallery" id="mentorsGallery" role="region" aria-label="Interactive faculty mentor portrait gallery">
+            <!-- Dynamically populated from mentorsData in app.js -->
+          </div>
+        </div>
+
+        <!-- Editorial Coordinate Ticker Bar -->
+        <div class="mentors-footer-bar">
+          <div class="mentors-footer-item">
+            <span class="footer-coord-idx">01 //</span>
+            <span class="footer-coord-text">Personalized Offline Doubt Resolution</span>
+          </div>
+          <div class="mentors-footer-divider"></div>
+          <div class="mentors-footer-item">
+            <span class="footer-coord-idx">02 //</span>
+            <span class="footer-coord-text">Board & Competitive Foundations</span>
+          </div>
+          <div class="mentors-footer-divider"></div>
+          <div class="mentors-footer-item">
+            <span class="footer-coord-idx">03 //</span>
+            <span class="footer-coord-text">Rigorous Weekly Evaluated Progress</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 2: EXISTING STUDENT / RESULTS PORTAL -->
+    <section class="portal-section" id="resultsView">
+      <div class="portal-container">
+
+        <!-- Results Title Banner -->
+        <div class="portal-header">
+          <div>
+            <span class="center-tag">01 // Batch Assessment Records</span>
+            <h2 class="portal-title">Exam Results & Leaderboard</h2>
+            <p class="portal-subtitle">Select class and exam paper to view individual marks and batch ranking sheets.</p>
+          </div>
+          <div class="portal-header-actions">
+            <div class="notice-badge" id="sheetStatusBadge">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.5"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+              <span id="sheetStatusText">Mock / Local Data</span>
+            </div>
+            <button class="sheet-action-btn" id="sheetSyncBtn" title="Sync live marks from Google Sheet">
+              <svg class="sync-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+              <span>Sync Sheet</span>
+            </button>
+            <button class="sheet-action-btn config-btn" id="openSheetModalBtn" title="Configure Google Sheet Link">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+              <span>Sheet Setup</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Filter Controls -->
+        <div class="filters-card">
+          <div class="filter-group">
+            <label class="filter-label">Select Grade / Class:</label>
+            <div class="class-pills" id="classPillsContainer">
+              <button class="class-pill active" data-class="6">Class 6</button>
+              <button class="class-pill" data-class="7">Class 7</button>
+              <button class="class-pill" data-class="8">Class 8</button>
+              <button class="class-pill" data-class="9">Class 9</button>
+              <button class="class-pill" data-class="10">Class 10</button>
+              <button class="class-pill" data-class="11">Class 11</button>
+              <button class="class-pill" data-class="12">Class 12</button>
+            </div>
+          </div>
+
+          <div class="filter-row">
+            <div class="select-wrapper">
+              <label for="examSelect" class="filter-label">Select Assessment Paper:</label>
+              <select id="examSelect" class="custom-select">
+                <!-- Dynamically Populated -->
+              </select>
+            </div>
+
+            <div class="search-wrapper">
+              <label for="studentSearch" class="filter-label">Search Student / Roll Number:</label>
+              <div class="search-input-box">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                <input type="text" id="studentSearch" placeholder="Type student name or roll #...">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Analytics Bar -->
+        <div class="analytics-bar" id="analyticsBar">
+          <div class="analytic-item">
+            <span class="analytic-label">Exam Subject</span>
+            <span class="analytic-val" id="statSubject">Mathematics & Physics</span>
+          </div>
+          <div class="analytic-item">
+            <span class="analytic-label">Exam Date</span>
+            <span class="analytic-val" id="statDate">Aug 24, 2026</span>
+          </div>
+          <div class="analytic-item">
+            <span class="analytic-label">Full Marks</span>
+            <span class="analytic-val" id="statFullMarks">100 Marks</span>
+          </div>
+          <div class="analytic-item">
+            <span class="analytic-label">Highest Score</span>
+            <span class="analytic-val highlight-green" id="statHighest">98 / 100</span>
+          </div>
+          <div class="analytic-item">
+            <span class="analytic-label">Batch Average</span>
+            <span class="analytic-val" id="statAvg">82.4 Marks</span>
+          </div>
+        </div>
+
+        <!-- Podium Top Rankers -->
+        <div class="podium-section">
+          <h3 class="podium-heading">Top Batch Rankers</h3>
+          <div class="podium-grid" id="podiumContainer">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+
+        <!-- Main Results Table -->
+        <div class="table-card">
+          <div class="table-responsive">
+            <table class="results-table" id="resultsTable">
+              <thead>
+                <tr>
+                  <th style="width: 80px;">Rank</th>
+                  <th style="width: 100px;">Roll No</th>
+                  <th>Student Name</th>
+                  <th>Class & Section</th>
+                  <th>Marks Obtained</th>
+                  <th>Percentage</th>
+                  <th>Grade</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="resultsTableBody">
+                <!-- Dynamically Populated -->
+              </tbody>
+            </table>
+          </div>
+          <div class="table-footer">
+            <span id="resultsCount">Showing batch results</span>
+            <button class="print-btn" onclick="window.print()">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+              <span>Print Official Sheet</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 3: NEW STUDENT / DISCOVER PORTAL -->
+    <section class="portal-section" id="discoverView">
+      <div class="portal-container">
+
+        <!-- Hero Banner for New Students -->
+        <div class="discover-hero-card">
+          <span class="center-tag">02 // Offline Academic Wings</span>
+          <h1 class="discover-hero-title">Shaping Academic Leaders in Class 6 to 12</h1>
+          <p class="discover-hero-subtitle">Structured classroom coaching, disciplined weekly evaluation, and personal mentorship engineered to maximize board exam scores and competitive entrance foundations.</p>
+          
+          <div class="hero-actions">
+            <a href="#coursesSection" class="btn-primary">Explore Wings & Courses</a>
+            <button class="btn-secondary" id="openInquiryModal">Inquire for Admission</button>
+          </div>
+        </div>
+
+        <!-- Academic Programs Grid -->
+        <div class="discover-block" id="coursesSection">
+          <div class="block-header text-center">
+            <span class="center-tag">Structured Curriculum</span>
+            <h2 class="block-title">Academic Wings & Programs</h2>
+            <p class="block-desc">Focused offline batches tailored for every grade level with strictly capped batch size.</p>
+          </div>
+
+          <div class="courses-grid">
+            <!-- Wing 1 -->
+            <div class="course-card">
+              <div class="course-badge">Class 6 • 7 • 8</div>
+              <h3 class="course-name">Junior Foundation Wing</h3>
+              <p class="course-desc">Building rock-solid conceptual mastery in Mathematics, General Science, and English grammar.</p>
+              <ul class="course-features">
+                <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg> 4 Days / Week Offline Classes</li>
+                <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg> Weekly Chapter Diagnostic Tests</li>
+                <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg> Small Batches (Max 20 Students)</li>
+              </ul>
+              <button class="course-btn open-apply-modal" data-wing="Junior Foundation (Class 6-8)">Enroll / Inquire →</button>
+            </div>
+
+            <!-- Wing 2 -->
+            <div class="course-card featured">
+              <div class="featured-ribbon">Most Popular</div>
+              <div class="course-badge">Class 9 • 10</div>
+              <h3 class="course-name">Secondary Board Mastery</h3>
+              <p class="course-desc">Comprehensive coverage of Physics, Chemistry, Biology, Higher Math, and English with rigorous board exam drills.</p>
+              <ul class="course-features">
+                <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg> Complete Board Syllabus Mastery</li>
+                <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg> 15+ Board Pattern Mock Exams</li>
+                <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg> One-on-One Doubt Solving Sessions</li>
+              </ul>
+              <button class="course-btn primary-course-btn open-apply-modal" data-wing="Secondary Board (Class 9-10)">Enroll / Inquire →</button>
+            </div>
+
+            <!-- Wing 3 -->
+            <div class="course-card">
+              <div class="course-badge">Class 11 • 12</div>
+              <h3 class="course-name">Senior Science & Competitive</h3>
+              <p class="course-desc">Advanced coaching for Physics, Chemistry, Math & Biology with parallel competitive entrance exam grounding.</p>
+              <ul class="course-features">
+                <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg> Specialist Faculty Mentors</li>
+                <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg> Weekly Rank-Based Evaluations</li>
+                <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg> Formula & Problem-Solving Drills</li>
+              </ul>
+              <button class="course-btn open-apply-modal" data-wing="Senior Science (Class 11-12)">Enroll / Inquire →</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Why Orbit Scholars Pillars -->
+        <div class="discover-block">
+          <div class="block-header text-center">
+            <span class="center-tag">The Orbit Advantage</span>
+            <h2 class="block-title">Why Parents & Students Choose Us</h2>
+          </div>
+
+          <div class="pillars-grid">
+            <div class="pillar-card">
+              <div class="pillar-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+              </div>
+              <h4>Offline Classroom Focus</h4>
+              <p>Distraction-free physical environment where teachers interact directly with students to monitor daily progress.</p>
+            </div>
+
+            <div class="pillar-card">
+              <div class="pillar-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+              </div>
+              <h4>Transparent Weekly Results</h4>
+              <p>Every single week, exam rankings and detailed marks are published so students understand exact batch performance.</p>
+            </div>
+
+            <div class="pillar-card">
+              <div class="pillar-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+              </div>
+              <h4>Strict Academic Discipline</h4>
+              <p>Punctuality, strict attendance tracking, and regular parent updates ensure consistent academic dedication.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contact & Campus Information -->
+        <div class="discover-block" id="contactSection">
+          <div class="contact-card">
+            <div class="contact-info">
+              <span class="center-tag">03 // Offline Campus Details</span>
+              <h2>Campus Location & Office</h2>
+              <p>Parents and students are welcome to visit our coaching center during office hours for academic counseling and admission.</p>
+
+              <div class="info-list">
+                <div class="info-item">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                  <div>
+                    <strong>Campus Address:</strong>
+                    <p>Orbit Scholar's Academic Building, Main Road, Block B, Educational Zone</p>
+                  </div>
+                </div>
+
+                <div class="info-item">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                  <div>
+                    <strong>Phone Helpline:</strong>
+                    <p>+880 1700-000000 / +880 1800-000000</p>
+                  </div>
+                </div>
+
+                <div class="info-item">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                  <div>
+                    <strong>Counseling Hours:</strong>
+                    <p>Saturday – Thursday: 9:00 AM – 7:00 PM (Friday Closed)</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Quick Inquiry Form -->
+            <div class="inquiry-form-wrapper">
+              <h3>Request Admission Call</h3>
+              <form id="inquiryForm" onsubmit="handleInquirySubmit(event)">
+                <div class="form-group">
+                  <label for="studentName">Student Full Name *</label>
+                  <input type="text" id="studentName" placeholder="e.g. Rahat Ahmed" required>
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="studentClass">Class / Grade *</label>
+                    <select id="studentClass" required>
+                      <option value="">Select Class</option>
+                      <option value="Class 6">Class 6</option>
+                      <option value="Class 7">Class 7</option>
+                      <option value="Class 8">Class 8</option>
+                      <option value="Class 9">Class 9</option>
+                      <option value="Class 10">Class 10</option>
+                      <option value="Class 11">Class 11</option>
+                      <option value="Class 12">Class 12</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="guardianPhone">Guardian Phone *</label>
+                    <input type="tel" id="guardianPhone" placeholder="017xxxxxxxx" required>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="inquiryMsg">Notes / Query (Optional)</label>
+                  <textarea id="inquiryMsg" rows="3" placeholder="Mention batch timing preference or questions..."></textarea>
+                </div>
+
+                <button type="submit" class="submit-inquiry-btn">Submit Admission Inquiry →</button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Site Footer -->
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div>
+          <span class="footer-brand">ORBIT SCHOLAR'S</span>
+          <span class="footer-tagline">Academic Excellence • Class 6 – 12</span>
+        </div>
+        <div>
+          <span>100% Offline Coaching</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Admission Inquiry Modal -->
+  <div class="modal-overlay hidden" id="admissionModal">
+    <div class="modal-card">
+      <button class="close-modal-btn" id="closeModalBtn">&times;</button>
+      <h3>Inquire for Admission</h3>
+      <p class="modal-sub">Leave your details and our counselor will call you within 2 hours.</p>
+      
+      <form id="modalInquiryForm" onsubmit="handleModalSubmit(event)">
+        <div class="form-group">
+          <label>Target Wing / Program</label>
+          <input type="text" id="selectedProgramInput" readonly value="General Admission Inquiry">
+        </div>
+        <div class="form-group">
+          <label>Student Name *</label>
+          <input type="text" required placeholder="Enter student name">
+        </div>
+        <div class="form-group">
+          <label>Contact Phone Number *</label>
+          <input type="tel" required placeholder="Enter 11-digit phone number">
+        </div>
+        <button type="submit" class="submit-inquiry-btn">Confirm Request →</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Google Sheets Sync Configuration Modal -->
+  <div class="modal-overlay hidden" id="sheetConfigModal">
+    <div class="modal-card sheet-modal-card">
+      <button class="close-modal-btn" id="closeSheetModalBtn">&times;</button>
+      <div class="sheet-modal-header">
+        <span class="center-tag">Teacher / Admin Integration</span>
+        <h3>Connect Google Sheet</h3>
+        <p class="modal-sub">Paste your public Google Sheet link or Sheet ID below. The website will live-sync student marks, ranks, and averages directly from your spreadsheet.</p>
+      </div>
+
+      <form id="sheetConfigForm">
+        <div class="form-group">
+          <label for="sheetIdInput">Google Sheet Link or Sheet ID *</label>
+          <input 
+            type="text" 
+            id="sheetIdInput" 
+            placeholder="https://docs.google.com/spreadsheets/d/YOUR_SHEET_ID/edit..." 
+            required 
+          />
+          <small class="field-hint">Tip: Share sheet with "Anyone with the link can view", then paste the browser URL.</small>
+        </div>
+
+        <div class="sheet-template-help">
+          <h4>Option 2: Separate Tabs at the Bottom of your Sheet</h4>
+          <p class="template-note" style="margin-bottom:0.6rem; color:var(--color-text);">Name your bottom tabs: <b>Class 6</b>, <b>Class 7</b>, <b>Class 8</b>, <b>Class 9</b>, <b>Class 10</b>, <b>Class 11</b>, <b>Class 12</b>.</p>
+          <h4 style="margin-top:0.6rem;">Required Columns in each tab (Row 1):</h4>
+          <div class="code-pill-list">
+            <code>ExamTitle</code>
+            <code>Subject</code>
+            <code>Date</code>
+            <code>FullMarks</code>
+            <code>Roll</code>
+            <code>Name</code>
+            <code>Section</code>
+            <code>Marks</code>
+          </div>
+          <p class="template-note">Ranks, Percentages, and A+/A/B Letter Grades are computed automatically!</p>
+        </div>
+
+        <div class="modal-actions-row">
+          <button type="button" class="btn-secondary" id="resetMockDataBtn">Reset to Default Data</button>
+          <button type="submit" class="submit-inquiry-btn">Save & Sync Live Data →</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast hidden" id="toastMsg">Inquiry submitted successfully! Our counselor will reach out.</div>
+
+  <script src="app.js?v=10"></script>
+</body>
+</html>
