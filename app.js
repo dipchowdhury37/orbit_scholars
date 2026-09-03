@@ -1604,6 +1604,38 @@ async function inspectGoogleSheetTabs(sheetIdOrUrl) {
   }
 }
 
+// Global helper to open Faculty Modal safely
+function openFacultyModal() {
+  const modal = document.getElementById("sheetConfigModal");
+  const authPhase = document.getElementById("facultyAuthPhase");
+  const configPhase = document.getElementById("sheetConfigPhase");
+  const facultyKeyInput = document.getElementById("facultyKeyInput");
+  const sheetIdInput = document.getElementById("sheetIdInput");
+  const authError = document.getElementById("facultyAuthError");
+
+  if (!modal) return;
+  modal.classList.remove("hidden");
+
+  const isAuth = typeof FacultyAuthVault !== "undefined" && FacultyAuthVault.isAuthenticated();
+  if (isAuth) {
+    if (authPhase) authPhase.classList.add("hidden");
+    if (configPhase) configPhase.classList.remove("hidden");
+    if (sheetIdInput) {
+      sheetIdInput.value = localStorage.getItem("orbit_sheet_id") || "";
+      setTimeout(() => sheetIdInput.focus(), 100);
+    }
+  } else {
+    if (authPhase) authPhase.classList.remove("hidden");
+    if (configPhase) configPhase.classList.add("hidden");
+    if (facultyKeyInput) {
+      facultyKeyInput.value = "";
+      setTimeout(() => facultyKeyInput.focus(), 100);
+    }
+    if (authError) authError.classList.add("hidden");
+  }
+}
+window.openFacultyModal = openFacultyModal;
+
 function setupGoogleSheetSync() {
   const openModalBtn = document.getElementById("openSheetModalBtn");
   const closeModalBtn = document.getElementById("closeSheetModalBtn");
@@ -1614,7 +1646,6 @@ function setupGoogleSheetSync() {
   const authForm = document.getElementById("facultyAuthForm");
   const facultyKeyInput = document.getElementById("facultyKeyInput");
   const authError = document.getElementById("facultyAuthError");
-  const authErrorText = document.getElementById("facultyAuthErrorText");
   const toggleKeyBtn = document.getElementById("toggleFacultyKeyBtn");
   const lockSessionBtn = document.getElementById("lockFacultySessionBtn");
 
@@ -1643,38 +1674,14 @@ function setupGoogleSheetSync() {
     }
   }
 
-  // Load previously saved sheet ID if any on startup
-  const savedSheetId = localStorage.getItem("orbit_sheet_id");
-  if (savedSheetId) {
-    if (sheetIdInput) sheetIdInput.value = savedSheetId;
-    fetchAndApplyGoogleSheet(savedSheetId, false);
-  }
-
-  // Toggle Password Visibility
-  if (toggleKeyBtn && facultyKeyInput) {
-    toggleKeyBtn.addEventListener("click", () => {
-      const isPassword = facultyKeyInput.type === "password";
-      facultyKeyInput.type = isPassword ? "text" : "password";
-      const eyeOpen = toggleKeyBtn.querySelector(".eye-open");
-      const eyeClosed = toggleKeyBtn.querySelector(".eye-closed");
-      if (eyeOpen) eyeOpen.classList.toggle("hidden", isPassword);
-      if (eyeClosed) eyeClosed.classList.toggle("hidden", !isPassword);
+  // 1. Attach Modal Open/Close Listeners IMMEDIATELY
+  if (openModalBtn) {
+    openModalBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      openFacultyModal();
     });
   }
 
-  // Trigger Modal Open
-  if (openModalBtn && modal) {
-    openModalBtn.addEventListener("click", () => {
-      modal.classList.remove("hidden");
-      if (FacultyAuthVault.isAuthenticated()) {
-        showPhase("config");
-      } else {
-        showPhase("auth");
-      }
-    });
-  }
-
-  // Close Modal
   if (closeModalBtn && modal) {
     closeModalBtn.addEventListener("click", () => {
       modal.classList.add("hidden");
@@ -1687,7 +1694,19 @@ function setupGoogleSheetSync() {
     });
   }
 
-  // Phase 1: Faculty Authentication Form Submit
+  // 2. Toggle Password Visibility
+  if (toggleKeyBtn && facultyKeyInput) {
+    toggleKeyBtn.addEventListener("click", () => {
+      const isPassword = facultyKeyInput.type === "password";
+      facultyKeyInput.type = isPassword ? "text" : "password";
+      const eyeOpen = toggleKeyBtn.querySelector(".eye-open");
+      const eyeClosed = toggleKeyBtn.querySelector(".eye-closed");
+      if (eyeOpen) eyeOpen.classList.toggle("hidden", isPassword);
+      if (eyeClosed) eyeClosed.classList.toggle("hidden", !isPassword);
+    });
+  }
+
+  // 3. Phase 1: Faculty Authentication Form Submit
   if (authForm) {
     authForm.addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -1696,74 +1715,106 @@ function setupGoogleSheetSync() {
 
       if (result.success) {
         if (authError) authError.classList.add("hidden");
-        showToast("Instructor Clearance Granted âœ“");
+        showToast("Instructor Clearance Granted");
         showPhase("config");
       } else {
-        if (authError && authErrorText) {
-          authErrorText.textContent = result.message || "Incorrect security key. Please try again.";
-          authError.classList.remove("hidden");
+        if (authError) authError.classList.remove("hidden");
+        if (facultyKeyInput) {
+          facultyKeyInput.select();
+          facultyKeyInput.focus();
         }
       }
     });
   }
 
-  // Lock Session Button
+  // 4. Lock Session (Sign Out)
   if (lockSessionBtn) {
     lockSessionBtn.addEventListener("click", () => {
       FacultyAuthVault.logout();
+      showToast("Faculty Session Locked");
       showPhase("auth");
-      showToast("Faculty session locked.");
     });
   }
 
-  // Inspect Sheet Button
+  // 5. Inspect Google Sheet Tabs
   if (inspectBtn && sheetIdInput) {
-    inspectBtn.addEventListener("click", () => {
-      inspectGoogleSheetTabs(sheetIdInput.value.trim());
+    inspectBtn.addEventListener("click", async () => {
+      const val = sheetIdInput.value.trim();
+      if (!val) {
+        showToast("Please enter a Google Sheet link or ID first.");
+        return;
+      }
+      inspectBtn.disabled = true;
+      inspectBtn.textContent = "Inspecting...";
+      try {
+        await inspectGoogleSheetTabs(val);
+      } catch (err) {
+        console.warn("Inspect error:", err);
+      } finally {
+        inspectBtn.disabled = false;
+        inspectBtn.textContent = "Inspect Sheet";
+      }
     });
   }
 
-  // Phase 2: Save & Sync Sheet Form Submit
-  if (configForm) {
+  // 6. Save & Sync Live Data Form Submit
+  if (configForm && sheetIdInput) {
     configForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       const val = sheetIdInput.value.trim();
-      const res = await fetchAndApplyGoogleSheet(val, true);
-      if (res && res.success && modal) {
+      const saveBtn = document.getElementById("saveSheetSubmitBtn");
+      if (saveBtn) {
+        saveBtn.disabled = true;
+        saveBtn.textContent = "Connecting & Syncing...";
+      }
+      const success = await fetchAndApplyGoogleSheet(val, true);
+      if (saveBtn) {
+        saveBtn.disabled = false;
+        saveBtn.textContent = "Publish & Sync Live Data â†’";
+      }
+      if (success && modal) {
         modal.classList.add("hidden");
       }
     });
   }
 
-  // Safe Student Refresh Data Button (Read-only sync)
+  // 7. Refresh Data Quick Button on Results Portal
   if (syncBtn) {
-    syncBtn.addEventListener("click", () => {
-      const activeId = localStorage.getItem("orbit_sheet_id") || (sheetIdInput ? sheetIdInput.value : "");
-      if (!activeId) {
-        showToast("Using default assessment records.");
-      } else {
-        fetchAndApplyGoogleSheet(activeId, true);
+    syncBtn.addEventListener("click", async () => {
+      const activeSheetId = localStorage.getItem("orbit_sheet_id");
+      if (!activeSheetId) {
+        showToast("No active Google Sheet configured. Opening Faculty Portal...");
+        openFacultyModal();
+        return;
       }
+      syncBtn.classList.add("syncing");
+      await fetchAndApplyGoogleSheet(activeSheetId, true);
+      syncBtn.classList.remove("syncing");
     });
   }
 
-  // Reset Data to Default
+  // 8. Reset to Default Mock Data
   if (resetBtn) {
     resetBtn.addEventListener("click", () => {
       localStorage.removeItem("orbit_sheet_id");
-      activeExamsDatabase = JSON.parse(JSON.stringify(mockExamsDatabase));
-      isLiveGoogleSheet = false;
       if (sheetIdInput) sheetIdInput.value = "";
-      const badgeText = document.getElementById("sheetStatusText");
-      if (badgeText) badgeText.textContent = "Mock / Local Data";
-      const badge = document.getElementById("sheetStatusBadge");
-      if (badge) badge.style.borderColor = "";
-      const diagBox = document.getElementById("sheetDiagnosticBox");
-      if (diagBox) diagBox.classList.add("hidden");
-      populateExamsForClass(currentSelectedClass);
+      const statusText = document.getElementById("sheetStatusText");
+      if (statusText) statusText.textContent = "Default Data (Local)";
+      showToast("Reset to default curriculum records.");
       if (modal) modal.classList.add("hidden");
-      showToast("Reset to default local records.");
+      renderResultsPortal();
     });
+  }
+
+  // 9. Asynchronously Load saved sheet if available (non-blocking)
+  try {
+    const savedSheetId = localStorage.getItem("orbit_sheet_id");
+    if (savedSheetId) {
+      if (sheetIdInput) sheetIdInput.value = savedSheetId;
+      fetchAndApplyGoogleSheet(savedSheetId, false).catch(() => {});
+    }
+  } catch (err) {
+    console.warn("Saved sheet sync error:", err);
   }
 }
 
