@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -117,9 +117,41 @@
           <button class="header-contact-btn" id="headerContactBtn">
             <span>Inquire Admission</span>
           </button>
+
+          <!-- Mobile Menu Hamburger Button -->
+          <button class="mobile-menu-toggle-btn" id="mobileMenuToggleBtn" aria-label="Toggle navigation menu" aria-expanded="false" title="Menu">
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+          </button>
         </div>
       </div>
     </header>
+
+    <!-- Mobile Navigation Drawer Overlay -->
+    <div class="mobile-nav-drawer" id="mobileNavDrawer" aria-hidden="true">
+      <div class="mobile-nav-backdrop" id="mobileNavBackdrop"></div>
+      <div class="mobile-nav-panel">
+        <div class="mobile-nav-top">
+          <div class="mobile-nav-brand">
+            <span class="brand-title">ORBIT <span>SCHOLAR'S</span></span>
+          </div>
+          <button class="mobile-nav-close-btn" id="mobileNavCloseBtn" aria-label="Close navigation menu">&times;</button>
+        </div>
+        <ul class="mobile-nav-links">
+          <li><a href="#resultsView" class="mobile-nav-link" id="mobileNavExistingBtn"><span class="nav-idx">01 //</span> Results Portal</a></li>
+          <li><a href="#discoverView" class="mobile-nav-link" id="mobileNavNewBtn"><span class="nav-idx">02 //</span> Explore Courses</a></li>
+          <li><a href="#mentorsSection" class="mobile-nav-link" id="mobileNavMentorsLink"><span class="nav-idx">03 //</span> Mentors</a></li>
+          <li><a href="#contactSection" class="mobile-nav-link" id="mobileNavContactLink"><span class="nav-idx">04 //</span> Campus & Contact</a></li>
+        </ul>
+        <div class="mobile-nav-bottom">
+          <button class="mobile-inquire-btn" id="mobileInquireBtn">
+            <span>Inquire Admission</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+          </button>
+        </div>
+      </div>
+    </div>
 
     <!-- SECTION 1: HERO / ENTRY SELECTION VIEW -->
     <main class="hero-selection-section" id="heroView">

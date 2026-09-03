@@ -1,4 +1,4 @@
-/* ==========================================================================
+﻿/* ==========================================================================
    ORBIT SCHOLAR'S — APPLICATION LOGIC
    ========================================================================== */
 
@@ -1119,6 +1119,114 @@ function setupNavigation() {
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
   }
+
+  // --- Mobile Drawer Navigation Controls ---
+  const mobileMenuToggleBtn = document.getElementById("mobileMenuToggleBtn");
+  const mobileNavDrawer = document.getElementById("mobileNavDrawer");
+  const mobileNavBackdrop = document.getElementById("mobileNavBackdrop");
+  const mobileNavCloseBtn = document.getElementById("mobileNavCloseBtn");
+  const mobileNavExistingBtn = document.getElementById("mobileNavExistingBtn");
+  const mobileNavNewBtn = document.getElementById("mobileNavNewBtn");
+  const mobileNavMentorsLink = document.getElementById("mobileNavMentorsLink");
+  const mobileNavContactLink = document.getElementById("mobileNavContactLink");
+  const mobileInquireBtn = document.getElementById("mobileInquireBtn");
+
+  function openMobileMenu() {
+    if (!mobileNavDrawer) return;
+    mobileNavDrawer.classList.add("is-open");
+    mobileNavDrawer.setAttribute("aria-hidden", "false");
+    if (mobileMenuToggleBtn) {
+      mobileMenuToggleBtn.classList.add("is-active");
+      mobileMenuToggleBtn.setAttribute("aria-expanded", "true");
+    }
+    document.body.style.overflow = "hidden";
+    CelestialAudio.playSoftClick();
+  }
+
+  function closeMobileMenu() {
+    if (!mobileNavDrawer) return;
+    mobileNavDrawer.classList.remove("is-open");
+    mobileNavDrawer.setAttribute("aria-hidden", "true");
+    if (mobileMenuToggleBtn) {
+      mobileMenuToggleBtn.classList.remove("is-active");
+      mobileMenuToggleBtn.setAttribute("aria-expanded", "false");
+    }
+    document.body.style.overflow = "";
+  }
+
+  if (mobileMenuToggleBtn) {
+    mobileMenuToggleBtn.addEventListener("click", () => {
+      const isOpen = mobileNavDrawer && mobileNavDrawer.classList.contains("is-open");
+      if (isOpen) {
+        closeMobileMenu();
+      } else {
+        openMobileMenu();
+      }
+    });
+  }
+
+  if (mobileNavCloseBtn) {
+    mobileNavCloseBtn.addEventListener("click", closeMobileMenu);
+  }
+
+  if (mobileNavBackdrop) {
+    mobileNavBackdrop.addEventListener("click", closeMobileMenu);
+  }
+
+  // Mobile navigation links
+  if (mobileNavExistingBtn) {
+    mobileNavExistingBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      closeMobileMenu();
+      setTimeout(() => smoothScrollTo(resultsView), 150);
+    });
+  }
+
+  if (mobileNavNewBtn) {
+    mobileNavNewBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      closeMobileMenu();
+      setTimeout(() => smoothScrollTo(discoverView), 150);
+    });
+  }
+
+  if (mobileNavMentorsLink) {
+    mobileNavMentorsLink.addEventListener("click", (e) => {
+      e.preventDefault();
+      closeMobileMenu();
+      setTimeout(() => smoothScrollTo(mentorsSection), 150);
+    });
+  }
+
+  if (mobileNavContactLink) {
+    mobileNavContactLink.addEventListener("click", (e) => {
+      e.preventDefault();
+      closeMobileMenu();
+      setTimeout(() => smoothScrollTo(contactSection || discoverView), 150);
+    });
+  }
+
+  if (mobileInquireBtn) {
+    mobileInquireBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      closeMobileMenu();
+      const admissionModal = document.getElementById("admissionModal");
+      const selectedProgramInput = document.getElementById("selectedProgramInput");
+      if (selectedProgramInput) {
+        selectedProgramInput.value = "General Admission Inquiry";
+      }
+      if (admissionModal) {
+        admissionModal.classList.remove("hidden");
+      }
+    });
+  }
+
+  // Close mobile drawer on Escape key
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && mobileNavDrawer && mobileNavDrawer.classList.contains("is-open")) {
+      closeMobileMenu();
+    }
+  });
 }
 
 // Render Results Portal Logic
