@@ -1,15 +1,15 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Orbit Scholar's - Offline Academic Excellence Class 6 to 12</title>
+  <title>Orbit Scholar's — Offline Academic Excellence Class 6 to 12</title>
   <meta name="description" content="Orbit Scholar's is a premier offline academic coaching center for students of Class 6 through Class 12. Check batch exam results and explore offline courses.">
   
   <!-- Google Fonts: Editorial Grotesk & Modern Geometric -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800;900&family=Comfortaa:wght@600;700&family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800;900&display=swap" rel="stylesheet">
   
   <!-- GSAP Animation Engine -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
@@ -51,7 +51,7 @@
 
   <!-- VERTICAL SIDE ACTION BUTTON (ICEBERG SIGNATURE) -->
   <div class="vertical-button" id="verticalSideBtn">
-    <a href="#contactSection" class="vertical-button-link" id="verticalSideLink">
+    <a href="#coursesSection" class="vertical-button-link" id="verticalSideLink">
       <div class="vertical-button-inner">
         <span>Offline Admissions</span>
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
@@ -70,13 +70,13 @@
         <!-- Logo -->
         <a href="#" class="brand-logo" id="logoBtn" title="Orbit Scholar's">
           <div class="brand-animated-logo" id="brainLottie" aria-label="Brain Loading Animation"></div>
-          <span class="brand-title"><span class="brand-orbit">ORBIT</span> <span class="brand-scholars">Scholar's</span></span>
+          <span class="brand-title">ORBIT <span>SCHOLAR'S</span></span>
         </a>
 
         <!-- Header Nav Coordinates -->
         <ul class="header-nav">
-          <li><a href="#resultsView" id="navExistingBtn"><span class="nav-idx">01 //</span> Results Portal</a></li>
-          <li><a href="#discoverView" id="navNewBtn"><span class="nav-idx">02 //</span> Explore Courses</a></li>
+          <li><a href="#" id="navExistingBtn"><span class="nav-idx">01 //</span> Results Portal</a></li>
+          <li><a href="#" id="navNewBtn"><span class="nav-idx">02 //</span> Explore Courses</a></li>
           <li><a href="#mentorsSection" id="navMentorsLink"><span class="nav-idx">03 //</span> Mentors</a></li>
           <li><a href="#contactSection" id="navContactLink"><span class="nav-idx">04 //</span> Campus & Contact</a></li>
         </ul>
@@ -100,49 +100,28 @@
             </svg>
           </button>
 
+          <!-- Celestial Audio Ambient Toggle -->
+          <button class="theme-toggle-btn audio-toggle-btn" id="ambientAudioBtn" title="Toggle Celestial Audio (Sound Effects)" aria-label="Toggle Celestial Audio">
+            <svg class="audio-on-icon" style="display:none;" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            </svg>
+            <svg class="audio-off-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <line x1="23" y1="9" x2="17" y2="15"></line>
+              <line x1="17" y1="9" x2="23" y2="15"></line>
+            </svg>
+          </button>
+
           <!-- Contact CTA -->
           <button class="header-contact-btn" id="headerContactBtn">
             <span>Inquire Admission</span>
-          </button>
-
-          <!-- Mobile Menu Hamburger Button -->
-          <button class="mobile-menu-toggle-btn" id="mobileMenuToggleBtn" aria-label="Toggle navigation menu" aria-expanded="false" title="Menu">
-            <span class="hamburger-line"></span>
-            <span class="hamburger-line"></span>
-            <span class="hamburger-line"></span>
           </button>
         </div>
       </div>
     </header>
 
-    <!-- Mobile Navigation Drawer Overlay -->
-    <div class="mobile-nav-drawer" id="mobileNavDrawer" aria-hidden="true">
-      <div class="mobile-nav-backdrop" id="mobileNavBackdrop"></div>
-      <div class="mobile-nav-panel">
-        <div class="mobile-nav-top">
-          <div class="mobile-nav-brand">
-            <span class="brand-title"><span class="brand-orbit">ORBIT</span> <span class="brand-scholars">Scholar's</span></span>
-          </div>
-          <button class="mobile-nav-close-btn" id="mobileNavCloseBtn" aria-label="Close navigation menu">&times;</button>
-        </div>
-        <ul class="mobile-nav-links">
-          <li><a href="#resultsView" class="mobile-nav-link" id="mobileNavExistingBtn"><span class="nav-idx">01 //</span> Results Portal</a></li>
-          <li><a href="#discoverView" class="mobile-nav-link" id="mobileNavNewBtn"><span class="nav-idx">02 //</span> Explore Courses</a></li>
-          <li><a href="#mentorsSection" class="mobile-nav-link" id="mobileNavMentorsLink"><span class="nav-idx">03 //</span> Mentors</a></li>
-          <li><a href="#contactSection" class="mobile-nav-link" id="mobileNavContactLink"><span class="nav-idx">04 //</span> Campus & Contact</a></li>
-        </ul>
-        <div class="mobile-nav-bottom">
-          <button class="mobile-inquire-btn" id="mobileInquireBtn">
-            <span>Inquire Admission</span>
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-          </button>
-        </div>
-      </div>
-    </div>
-
-    <!-- ==========================================================================
-         HOMEPAGE - SECTION 1: HERO / ENTRY PATHWAY SELECTION
-         ========================================================================== -->
+    <!-- SECTION 1: HERO / ENTRY SELECTION VIEW -->
     <main class="hero-selection-section" id="heroView">
       <div class="hero-modal-card">
         
@@ -246,9 +225,7 @@
       </div>
     </main>
 
-    <!-- ==========================================================================
-         HOMEPAGE - SECTION 2: MEET OUR MENTORS (CINEMATIC VERTICAL PANELS)
-         ========================================================================== -->
+    <!-- SECTION: MEET OUR MENTORS (CINEMATIC HORIZONTAL VERTICAL PANELS) -->
     <section class="mentors-section" id="mentorsSection" aria-label="Meet Our Mentors">
       <div class="mentors-container">
         
@@ -293,96 +270,9 @@
       </div>
     </section>
 
-    <!-- ==========================================================================
-         HOMEPAGE - SECTION 3: CAMPUS LOCATION & ADMISSION INQUIRY
-         ========================================================================== -->
-    <section class="portal-section contact-home-section" id="contactSection" aria-label="Campus Location & Office">
+    <!-- SECTION 2: EXISTING STUDENT / RESULTS PORTAL -->
+    <section class="portal-section" id="resultsView">
       <div class="portal-container">
-        <div class="contact-card">
-          <div class="contact-info">
-            <span class="center-tag">03 // Offline Campus Details</span>
-            <h2>Campus Location & Office</h2>
-            <p>Parents and students are welcome to visit our coaching center during office hours for academic counseling and admission.</p>
-
-            <div class="info-list">
-              <div class="info-item">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
-                <div>
-                  <strong>Campus Address:</strong>
-                  <p>Orbit Scholar's Academic Building, Main Road, Block B, Educational Zone</p>
-                </div>
-              </div>
-
-              <div class="info-item">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
-                <div>
-                  <strong>Phone Helpline:</strong>
-                  <p>+880 1700-000000 / +880 1800-000000</p>
-                </div>
-              </div>
-
-
-            </div>
-          </div>
-
-          <!-- Quick Inquiry Form -->
-          <div class="inquiry-form-wrapper">
-            <h3>Request Admission Call</h3>
-            <form id="inquiryForm" onsubmit="handleInquirySubmit(event)">
-              <div class="form-group">
-                <label for="studentName">Student Full Name *</label>
-                <input type="text" id="studentName" placeholder="e.g. Rahat Ahmed" required>
-              </div>
-
-              <div class="form-row">
-                <div class="form-group">
-                  <label for="studentClass">Class / Grade *</label>
-                  <select id="studentClass" required>
-                    <option value="">Select Class</option>
-                    <option value="Class 6">Class 6</option>
-                    <option value="Class 7">Class 7</option>
-                    <option value="Class 8">Class 8</option>
-                    <option value="Class 9">Class 9</option>
-                    <option value="Class 10">Class 10</option>
-                    <option value="Class 11">Class 11</option>
-                    <option value="Class 12">Class 12</option>
-                  </select>
-                </div>
-                <div class="form-group">
-                  <label for="guardianPhone">Guardian Phone *</label>
-                  <input type="tel" id="guardianPhone" placeholder="017xxxxxxxx" required>
-                </div>
-              </div>
-
-              <div class="form-group">
-                <label for="inquiryMsg">Notes / Query (Optional)</label>
-                <textarea id="inquiryMsg" rows="3" placeholder="Mention batch timing preference or questions..."></textarea>
-              </div>
-
-              <button type="submit" class="submit-inquiry-btn">Submit Admission Inquiry →</button>
-            </form>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==========================================================================
-         ON-DEMAND VIEW: RESULTS PORTAL (LOADED WHEN EXISTING STUDENT IS SELECTED)
-         ========================================================================== -->
-    <section class="portal-section on-demand-portal" id="resultsView" style="display: none;">
-      <div class="portal-container">
-
-        <!-- Back Navigation Bar -->
-        <div class="portal-back-bar">
-          <button class="portal-back-btn" id="backToHomeFromResultsBtn" aria-label="Back to main homepage">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="19" y1="12" x2="5" y2="12"></line>
-              <polyline points="12 19 5 12 12 5"></polyline>
-            </svg>
-            <span>Back to Home</span>
-          </button>
-          <span class="portal-badge-indicator">Existing Student Portal</span>
-        </div>
 
         <!-- Results Title Banner -->
         <div class="portal-header">
@@ -396,13 +286,13 @@
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.5"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
               <span id="sheetStatusText">Mock / Local Data</span>
             </div>
-            <button class="sheet-action-btn" id="sheetSyncBtn" title="Sync live marks from Google Sheet">
+            <button class="sheet-action-btn" id="sheetSyncBtn" title="Fetch latest marks from live cloud/sheet">
               <svg class="sync-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
-              <span>Sync Sheet</span>
+              <span>Refresh Data</span>
             </button>
-            <button class="sheet-action-btn config-btn" id="openSheetModalBtn" title="Configure Google Sheet Link">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-              <span>Sheet Setup</span>
+            <button class="sheet-action-btn config-btn faculty-lock-btn" id="openSheetModalBtn" title="Instructor Access: Configure Live Google Sheet">
+              <svg class="lock-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+              <span>Faculty Portal 🔒</span>
             </button>
           </div>
         </div>
@@ -505,23 +395,9 @@
       </div>
     </section>
 
-    <!-- ==========================================================================
-         ON-DEMAND VIEW: EXPLORE COURSES / ACADEMIC WINGS
-         ========================================================================== -->
-    <section class="portal-section on-demand-portal" id="discoverView" style="display: none;">
+    <!-- SECTION 3: NEW STUDENT / DISCOVER PORTAL -->
+    <section class="portal-section" id="discoverView">
       <div class="portal-container">
-
-        <!-- Back Navigation Bar -->
-        <div class="portal-back-bar">
-          <button class="portal-back-btn" id="backToHomeFromCoursesBtn" aria-label="Back to main homepage">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="19" y1="12" x2="5" y2="12"></line>
-              <polyline points="12 19 5 12 12 5"></polyline>
-            </svg>
-            <span>Back to Home</span>
-          </button>
-          <span class="portal-badge-indicator">Academic Wings</span>
-        </div>
 
         <!-- Hero Banner for New Students -->
         <div class="discover-hero-card">
@@ -620,13 +496,94 @@
           </div>
         </div>
 
+        <!-- Contact & Campus Information -->
+        <div class="discover-block" id="contactSection">
+          <div class="contact-card">
+            <div class="contact-info">
+              <span class="center-tag">03 // Offline Campus Details</span>
+              <h2>Campus Location & Office</h2>
+              <p>Parents and students are welcome to visit our coaching center during office hours for academic counseling and admission.</p>
+
+              <div class="info-list">
+                <div class="info-item">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                  <div>
+                    <strong>Campus Address:</strong>
+                    <p>Orbit Scholar's Academic Building, Main Road, Block B, Educational Zone</p>
+                  </div>
+                </div>
+
+                <div class="info-item">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                  <div>
+                    <strong>Phone Helpline:</strong>
+                    <p>+880 1700-000000 / +880 1800-000000</p>
+                  </div>
+                </div>
+
+                <div class="info-item">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                  <div>
+                    <strong>Counseling Hours:</strong>
+                    <p>Saturday – Thursday: 9:00 AM – 7:00 PM (Friday Closed)</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Quick Inquiry Form -->
+            <div class="inquiry-form-wrapper">
+              <h3>Request Admission Call</h3>
+              <form id="inquiryForm" onsubmit="handleInquirySubmit(event)">
+                <div class="form-group">
+                  <label for="studentName">Student Full Name *</label>
+                  <input type="text" id="studentName" placeholder="e.g. Rahat Ahmed" required>
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="studentClass">Class / Grade *</label>
+                    <select id="studentClass" required>
+                      <option value="">Select Class</option>
+                      <option value="Class 6">Class 6</option>
+                      <option value="Class 7">Class 7</option>
+                      <option value="Class 8">Class 8</option>
+                      <option value="Class 9">Class 9</option>
+                      <option value="Class 10">Class 10</option>
+                      <option value="Class 11">Class 11</option>
+                      <option value="Class 12">Class 12</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="guardianPhone">Guardian Phone *</label>
+                    <input type="tel" id="guardianPhone" placeholder="017xxxxxxxx" required>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="inquiryMsg">Notes / Query (Optional)</label>
+                  <textarea id="inquiryMsg" rows="3" placeholder="Mention batch timing preference or questions..."></textarea>
+                </div>
+
+                <button type="submit" class="submit-inquiry-btn">Submit Admission Inquiry →</button>
+              </form>
+            </div>
+          </div>
+        </div>
+
       </div>
     </section>
 
     <!-- Site Footer -->
     <footer class="site-footer">
-      <div class="footer-inner footer-center">
-        <span class="footer-quote">Knowledge comes with a cost</span>
+      <div class="footer-inner">
+        <div>
+          <span class="footer-brand">ORBIT SCHOLAR'S</span>
+          <span class="footer-tagline">Academic Excellence • Class 6 – 12</span>
+        </div>
+        <div>
+          <span>100% Offline Coaching</span>
+        </div>
       </div>
     </footer>
 
@@ -652,62 +609,146 @@
           <label>Contact Phone Number *</label>
           <input type="tel" required placeholder="Enter 11-digit phone number">
         </div>
-        <div class="form-group">
-          <label>Preferred Shift / Timing</label>
-          <select>
-            <option>Morning Batch (8:00 AM - 11:30 AM)</option>
-            <option>Afternoon Batch (3:00 PM - 6:30 PM)</option>
-            <option>Weekend Intensive (Fri & Sat)</option>
-          </select>
-        </div>
-        <button type="submit" class="submit-inquiry-btn">Submit Details →</button>
+        <button type="submit" class="submit-inquiry-btn">Confirm Request →</button>
       </form>
     </div>
   </div>
 
-  <!-- Google Sheet Configuration Modal -->
+  <!-- Two-Phase Faculty Security Clearance & Sheet Command Modal -->
   <div class="modal-overlay hidden" id="sheetConfigModal">
-    <div class="modal-card sheet-modal-card">
-      <button class="close-modal-btn" id="closeSheetModalBtn">&times;</button>
-      <div class="sheet-modal-header">
-        <span class="center-tag">Admin Controls</span>
-        <h3>Connect Google Sheets</h3>
-        <p class="modal-sub">Publish live exam results directly by pasting your public Google Sheet link.</p>
+    <div class="modal-card sheet-modal-card faculty-vault-card">
+      <button class="close-modal-btn" id="closeSheetModalBtn" title="Close Dialog">&times;</button>
+      
+      <!-- PHASE 1: Security Clearance Lock Screen -->
+      <div id="facultyAuthPhase" class="faculty-phase">
+        <div class="vault-hero-badge">
+          <div class="vault-shield-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              <rect x="9" y="11" width="6" height="5" rx="1"></rect>
+              <path d="M10 11V9a2 2 0 0 1 4 0v2"></path>
+            </svg>
+          </div>
+          <span class="center-tag">00 // RESTRICTED CLEARANCE</span>
+        </div>
+
+        <div class="sheet-modal-header text-center">
+          <h3>Faculty Security Clearance</h3>
+          <p class="modal-sub">Enter your Instructor Security Key or PIN to manage the live Google Sheet database.</p>
+        </div>
+
+        <form id="facultyAuthForm" class="faculty-auth-form">
+          <div class="form-group auth-group">
+            <label for="facultyKeyInput">Instructor Security Key / Passcode</label>
+            <div class="input-with-action">
+              <input 
+                type="password" 
+                id="facultyKeyInput" 
+                placeholder="Enter Teacher Key (e.g. ORBIT#FACULTY_2026)" 
+                autocomplete="current-password"
+                required 
+              />
+              <button type="button" class="eye-toggle-btn" id="toggleFacultyKeyBtn" title="Show/Hide Key">
+                <svg class="eye-open" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                <svg class="eye-closed hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>
+              </button>
+            </div>
+            <div class="auth-error-msg hidden" id="facultyAuthError">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+              <span id="facultyAuthErrorText">Incorrect security key. Please try again.</span>
+            </div>
+          </div>
+
+          <button type="submit" class="submit-inquiry-btn auth-submit-btn" id="verifyFacultyKeyBtn">
+            <span>Authorize Instructor Access →</span>
+          </button>
+        </form>
+
+        <div class="student-notice-card">
+          <div class="notice-badge-icon">🎓</div>
+          <div class="notice-body">
+            <strong>Student Information:</strong>
+            <p>Exam records, leaderboard standings, and report cards are fully viewable by all students. Uploading new spreadsheet data requires verified Orbit faculty authorization.</p>
+          </div>
+        </div>
       </div>
 
-      <form id="sheetConfigForm">
-        <div class="form-group">
-          <label for="sheetUrlInput">Google Sheet Link / Share URL *</label>
-          <input type="url" id="sheetUrlInput" placeholder="https://docs.google.com/spreadsheets/d/.../edit?usp=sharing" required>
-          <span class="field-hint">Make sure sheet sharing permission is set to <strong>"Anyone with the link can view"</strong>.</span>
-        </div>
-
-        <div class="sheet-template-help">
-          <h4>Required Column Headers</h4>
-          <div class="code-pill-list">
-            <code>Class</code>
-            <code>Roll</code>
-            <code>Name</code>
-            <code>Section</code>
-            <code>Marks</code>
-            <code>Grade</code>
-            <code>Status</code>
-            <code>ExamTitle</code>
-            <code>ExamDate</code>
-            <code>FullMarks</code>
+      <!-- PHASE 2: Teacher Sheet Command Deck -->
+      <div id="sheetConfigPhase" class="faculty-phase hidden">
+        <div class="faculty-session-bar">
+          <div class="session-identity">
+            <span class="session-dot"></span>
+            <span>Faculty Session Active: <strong>Instructor Console</strong></span>
           </div>
-          <p class="template-note">You can also use tab names like <strong>"Class 6", "Class 7", ... "Class 12"</strong>.</p>
+          <button type="button" class="lock-session-btn" id="lockFacultySessionBtn" title="Lock and Sign Out">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+            <span>Lock Session</span>
+          </button>
         </div>
 
-        <div class="modal-actions-row">
-          <button type="button" class="sheet-action-btn" id="resetMockDataBtn">Reset to Sample Data</button>
-          <button type="submit" class="submit-inquiry-btn" style="width: auto; padding: 0.75rem 1.5rem;">Save & Sync Sheet</button>
+        <div class="sheet-modal-header">
+          <span class="center-tag">Teacher / Admin Integration</span>
+          <h3>Google Sheet Command Deck</h3>
+          <p class="modal-sub">Paste your public Google Sheet link or ID. The system will sync student marks, ranks, and averages live across all student devices.</p>
         </div>
-      </form>
+
+        <form id="sheetConfigForm">
+          <div class="form-group">
+            <label for="sheetIdInput">Google Sheet Link or Sheet ID *</label>
+            <div class="sheet-input-row">
+              <input 
+                type="text" 
+                id="sheetIdInput" 
+                placeholder="https://docs.google.com/spreadsheets/d/YOUR_SHEET_ID/edit..." 
+                required 
+              />
+              <button type="button" class="btn-inspect-sheet" id="inspectSheetBtn" title="Test and inspect class tabs">
+                <span>Inspect Sheet</span>
+              </button>
+            </div>
+            <small class="field-hint">Tip: Share your Google Sheet as "Anyone with the link can view", then paste the browser URL.</small>
+          </div>
+
+          <!-- Live Tab Diagnostic Chip Container -->
+          <div class="diagnostic-container hidden" id="sheetDiagnosticBox">
+            <div class="diagnostic-header">
+              <span class="diag-title">Spreadsheet Diagnostic Results:</span>
+              <span class="diag-status-pill" id="diagStatusPill">Ready</span>
+            </div>
+            <div class="class-chips-row" id="sheetClassChips">
+              <!-- Dynamically populated class badges -->
+            </div>
+          </div>
+
+          <div class="sheet-template-help">
+            <h4>Spreadsheet Formatting Standard</h4>
+            <p class="template-note" style="margin-bottom:0.6rem; color:var(--color-text);">Name your bottom tabs: <b>Class 6</b>, <b>Class 7</b>, <b>Class 8</b>, <b>Class 9</b>, <b>Class 10</b>, <b>Class 11</b>, <b>Class 12</b>.</p>
+            <h4 style="margin-top:0.6rem;">Required Columns (Row 1):</h4>
+            <div class="code-pill-list">
+              <code>ExamTitle</code>
+              <code>Subject</code>
+              <code>Date</code>
+              <code>FullMarks</code>
+              <code>Roll</code>
+              <code>Name</code>
+              <code>Section</code>
+              <code>Marks</code>
+            </div>
+            <p class="template-note">Ranks, Percentages, and A+/A/B Letter Grades are computed automatically!</p>
+          </div>
+
+          <div class="modal-actions-row">
+            <button type="button" class="btn-secondary" id="resetMockDataBtn">Reset to Default Data</button>
+            <button type="submit" class="submit-inquiry-btn" id="saveSheetSubmitBtn">Publish & Sync Live Data →</button>
+          </div>
+        </form>
+      </div>
     </div>
   </div>
 
-  <!-- Main JavaScript File -->
-  <script src="app.js?v=7"></script>
+  <!-- Toast Notification -->
+  <div class="toast hidden" id="toastMsg">Inquiry submitted successfully! Our counselor will reach out.</div>
+
+  <script src="app.js?v=11"></script>
 </body>
 </html>

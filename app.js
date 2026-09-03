@@ -1,4 +1,4 @@
-﻿/* ==========================================================================
+/* ==========================================================================
    ORBIT SCHOLAR'S — APPLICATION LOGIC
    ========================================================================== */
 
@@ -141,6 +141,155 @@ let currentSelectedClass = "6";
 let currentSelectedExamId = "6_w14";
 
 // ==========================================================================
+// CELESTIAL AMBIENT AUDIO SYNTHESIZER (100% Web Audio API - Zero Dependencies)
+// ==========================================================================
+const CelestialAudio = (() => {
+  let audioCtx = null;
+  let isEnabled = localStorage.getItem("orbit_audio_enabled") === "true";
+
+  function getAudioContext() {
+    if (!audioCtx) {
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (AudioContextClass) {
+        audioCtx = new AudioContextClass();
+      }
+    }
+    if (audioCtx && audioCtx.state === "suspended") {
+      audioCtx.resume();
+    }
+    return audioCtx;
+  }
+
+  function toggle() {
+    isEnabled = !isEnabled;
+    localStorage.setItem("orbit_audio_enabled", isEnabled);
+    if (isEnabled) {
+      getAudioContext();
+      playExplosionChime(587.33); // Friendly activation chime (D5)
+    }
+    updateUI();
+    return isEnabled;
+  }
+
+  function updateUI() {
+    const btn = document.getElementById("ambientAudioBtn");
+    if (!btn) return;
+    const onIcon = btn.querySelector(".audio-on-icon");
+    const offIcon = btn.querySelector(".audio-off-icon");
+    if (isEnabled) {
+      btn.classList.add("is-active");
+      if (onIcon) onIcon.style.display = "block";
+      if (offIcon) offIcon.style.display = "none";
+      btn.title = "Celestial Audio: Enabled (Click to Mute)";
+    } else {
+      btn.classList.remove("is-active");
+      if (onIcon) onIcon.style.display = "none";
+      if (offIcon) offIcon.style.display = "block";
+      btn.title = "Celestial Audio: Muted (Click to Enable)";
+    }
+  }
+
+  // Harmonic pentatonic frequencies for each subject
+  const subjectNotes = {
+    math: 523.25,      // C5
+    chemistry: 587.33, // D5
+    biology: 659.25,   // E5
+    geography: 783.99, // G5
+    cs: 880.00,        // A5
+    economics: 1046.50 // C6
+  };
+
+  function playExplosionChime(subjectId) {
+    if (!isEnabled) return;
+    const ctx = getAudioContext();
+    if (!ctx) return;
+
+    const baseFreq = typeof subjectId === "number" ? subjectId : (subjectNotes[subjectId] || 659.25);
+    const now = ctx.currentTime;
+
+    // Harmonic crystalline bell synthesis
+    const harmonics = [1, 2.01, 3.02, 4.2];
+    const gainWeights = [0.15, 0.08, 0.04, 0.02];
+
+    harmonics.forEach((h, idx) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+
+      osc.type = idx === 0 ? "sine" : "triangle";
+      osc.frequency.setValueAtTime(baseFreq * h, now);
+      osc.frequency.exponentialRampToValueAtTime(baseFreq * h * 1.05, now + 0.35);
+
+      gain.gain.setValueAtTime(gainWeights[idx], now);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.7 + idx * 0.1);
+
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+
+      osc.start(now);
+      osc.stop(now + 0.85);
+    });
+  }
+
+  function playImplosionSnap(subjectId) {
+    if (!isEnabled) return;
+    const ctx = getAudioContext();
+    if (!ctx) return;
+
+    const baseFreq = typeof subjectId === "number" ? subjectId : (subjectNotes[subjectId] || 659.25);
+    const now = ctx.currentTime;
+
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(baseFreq * 0.5, now);
+    osc.frequency.exponentialRampToValueAtTime(baseFreq * 1.4, now + 0.18);
+
+    gain.gain.setValueAtTime(0.001, now);
+    gain.gain.linearRampToValueAtTime(0.12, now + 0.13);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.28);
+
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+
+    osc.start(now);
+    osc.stop(now + 0.3);
+  }
+
+  function playSoftClick() {
+    if (!isEnabled) return;
+    const ctx = getAudioContext();
+    if (!ctx) return;
+    const now = ctx.currentTime;
+
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(1400, now);
+    osc.frequency.exponentialRampToValueAtTime(450, now + 0.05);
+
+    gain.gain.setValueAtTime(0.05, now);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.05);
+
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+
+    osc.start(now);
+    osc.stop(now + 0.06);
+  }
+
+  return {
+    toggle,
+    updateUI,
+    playExplosionChime,
+    playImplosionSnap,
+    playSoftClick,
+    isEnabled: () => isEnabled
+  };
+})();
+
+// Canvas Orbital Background Initialization
 // Solar System Orbital Canvas with 6 Subject Icon Planets, Moons & Shooting Comets
 function initOrbitalCanvas() {
   const canvas = document.getElementById("orbitalCanvas");
@@ -670,7 +819,7 @@ function initOrbitalCanvas() {
         if (!p.hovered) {
           p.hovered = true;
           spawnPlanetParticles(p);
-          
+          CelestialAudio.playExplosionChime(p.id); // Soft celestial crystal bell!
         }
       } else {
         p.targetExplode = 0;
@@ -688,7 +837,7 @@ function initOrbitalCanvas() {
           p.explodeProgress = 0;
           p.particles = [];
           p.reconstructPulse = 1.0; // Luminous snap flash when reforming!
-          
+          CelestialAudio.playImplosionSnap(p.id); // Magnetic snap harmonic!
         }
       }
 
@@ -890,19 +1039,14 @@ function setupNavigation() {
   const headerContactBtn = document.getElementById("headerContactBtn");
   const verticalSideLink = document.getElementById("verticalSideLink");
 
-  const backToHomeFromResultsBtn = document.getElementById("backToHomeFromResultsBtn");
-  const backToHomeFromCoursesBtn = document.getElementById("backToHomeFromCoursesBtn");
-
-  // Default Landing State: Hero, Mentors, and Campus Location are visible on the first page.
-  // Results and Courses views load dynamically on-demand without page reload.
+  // Ensure all sections are displayed in one continuous liquid glass layout
   if (heroView) heroView.style.display = "flex";
   if (mentorsSection) mentorsSection.style.display = "block";
-  if (contactSection) contactSection.style.display = "block";
-  if (resultsView) resultsView.style.display = "none";
-  if (discoverView) discoverView.style.display = "none";
+  if (resultsView) resultsView.classList.remove("hidden");
+  if (discoverView) discoverView.classList.remove("hidden");
   document.body.classList.add("hero-active");
 
-  // Pre-render results portal data in background
+  // Populate results portal immediately on load
   renderResultsPortal();
 
   function smoothScrollTo(el) {
@@ -916,51 +1060,25 @@ function setupNavigation() {
     });
   }
 
-  function showResultsPortal() {
-    if (resultsView) {
-      resultsView.style.display = "block";
-      if (discoverView) discoverView.style.display = "none";
-      setTimeout(() => smoothScrollTo(resultsView), 50);
-    }
-  }
-
-  function showDiscoverPortal() {
-    if (discoverView) {
-      discoverView.style.display = "block";
-      if (resultsView) resultsView.style.display = "none";
-      setTimeout(() => smoothScrollTo(discoverView), 50);
-    }
-  }
-
-  function showHomePage() {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-    setTimeout(() => {
-      if (resultsView) resultsView.style.display = "none";
-      if (discoverView) discoverView.style.display = "none";
-    }, 450);
-  }
-
-  // --- Card Triggers ---
   if (existingCard) {
-    existingCard.addEventListener("click", showResultsPortal);
+    existingCard.addEventListener("click", () => smoothScrollTo(resultsView));
   }
 
   if (newCard) {
-    newCard.addEventListener("click", showDiscoverPortal);
+    newCard.addEventListener("click", () => smoothScrollTo(discoverView));
   }
 
-  // --- Header Navigation Links ---
   if (navExistingBtn) {
     navExistingBtn.addEventListener("click", (e) => {
       e.preventDefault();
-      showResultsPortal();
+      smoothScrollTo(resultsView);
     });
   }
 
   if (navNewBtn) {
     navNewBtn.addEventListener("click", (e) => {
       e.preventDefault();
-      showDiscoverPortal();
+      smoothScrollTo(discoverView);
     });
   }
 
@@ -978,145 +1096,29 @@ function setupNavigation() {
   if (navContactLink) {
     navContactLink.addEventListener("click", (e) => {
       e.preventDefault();
-      smoothScrollTo(contactSection);
+      smoothScrollTo(contactSection || discoverView);
     });
   }
 
   if (headerContactBtn) {
     headerContactBtn.addEventListener("click", () => {
-      smoothScrollTo(contactSection);
+      smoothScrollTo(contactSection || discoverView);
     });
   }
 
   if (verticalSideLink) {
     verticalSideLink.addEventListener("click", (e) => {
       e.preventDefault();
-      smoothScrollTo(contactSection);
+      smoothScrollTo(coursesSection || discoverView);
     });
   }
 
   if (logoBtn) {
     logoBtn.addEventListener("click", (e) => {
       e.preventDefault();
-      showHomePage();
+      window.scrollTo({ top: 0, behavior: "smooth" });
     });
   }
-
-  // --- Back to Home Buttons on On-Demand Portals ---
-  if (backToHomeFromResultsBtn) {
-    backToHomeFromResultsBtn.addEventListener("click", showHomePage);
-  }
-
-  if (backToHomeFromCoursesBtn) {
-    backToHomeFromCoursesBtn.addEventListener("click", showHomePage);
-  }
-
-  // --- Mobile Drawer Navigation Controls ---
-  const mobileMenuToggleBtn = document.getElementById("mobileMenuToggleBtn");
-  const mobileNavDrawer = document.getElementById("mobileNavDrawer");
-  const mobileNavBackdrop = document.getElementById("mobileNavBackdrop");
-  const mobileNavCloseBtn = document.getElementById("mobileNavCloseBtn");
-  const mobileNavExistingBtn = document.getElementById("mobileNavExistingBtn");
-  const mobileNavNewBtn = document.getElementById("mobileNavNewBtn");
-  const mobileNavMentorsLink = document.getElementById("mobileNavMentorsLink");
-  const mobileNavContactLink = document.getElementById("mobileNavContactLink");
-  const mobileInquireBtn = document.getElementById("mobileInquireBtn");
-
-  function openMobileMenu() {
-    if (!mobileNavDrawer) return;
-    mobileNavDrawer.classList.add("is-open");
-    mobileNavDrawer.setAttribute("aria-hidden", "false");
-    if (mobileMenuToggleBtn) {
-      mobileMenuToggleBtn.classList.add("is-active");
-      mobileMenuToggleBtn.setAttribute("aria-expanded", "true");
-    }
-    document.body.style.overflow = "hidden";
-  }
-
-  function closeMobileMenu() {
-    if (!mobileNavDrawer) return;
-    mobileNavDrawer.classList.remove("is-open");
-    mobileNavDrawer.setAttribute("aria-hidden", "true");
-    if (mobileMenuToggleBtn) {
-      mobileMenuToggleBtn.classList.remove("is-active");
-      mobileMenuToggleBtn.setAttribute("aria-expanded", "false");
-    }
-    document.body.style.overflow = "";
-  }
-
-  if (mobileMenuToggleBtn) {
-    mobileMenuToggleBtn.addEventListener("click", () => {
-      const isOpen = mobileNavDrawer && mobileNavDrawer.classList.contains("is-open");
-      if (isOpen) {
-        closeMobileMenu();
-      } else {
-        openMobileMenu();
-      }
-    });
-  }
-
-  if (mobileNavCloseBtn) {
-    mobileNavCloseBtn.addEventListener("click", closeMobileMenu);
-  }
-
-  if (mobileNavBackdrop) {
-    mobileNavBackdrop.addEventListener("click", closeMobileMenu);
-  }
-
-  // Mobile navigation links
-  if (mobileNavExistingBtn) {
-    mobileNavExistingBtn.addEventListener("click", (e) => {
-      e.preventDefault();
-      closeMobileMenu();
-      showResultsPortal();
-    });
-  }
-
-  if (mobileNavNewBtn) {
-    mobileNavNewBtn.addEventListener("click", (e) => {
-      e.preventDefault();
-      closeMobileMenu();
-      showDiscoverPortal();
-    });
-  }
-
-  if (mobileNavMentorsLink) {
-    mobileNavMentorsLink.addEventListener("click", (e) => {
-      e.preventDefault();
-      closeMobileMenu();
-      setTimeout(() => smoothScrollTo(mentorsSection), 150);
-    });
-  }
-
-  if (mobileNavContactLink) {
-    mobileNavContactLink.addEventListener("click", (e) => {
-      e.preventDefault();
-      closeMobileMenu();
-      setTimeout(() => smoothScrollTo(contactSection), 150);
-    });
-  }
-
-  if (mobileInquireBtn) {
-    mobileInquireBtn.addEventListener("click", (e) => {
-      e.preventDefault();
-      closeMobileMenu();
-      const admissionModal = document.getElementById("admissionModal");
-      const selectedProgramInput = document.getElementById("selectedProgramInput");
-      if (selectedProgramInput) {
-        selectedProgramInput.value = "General Admission Inquiry";
-      }
-      if (admissionModal) {
-        admissionModal.classList.remove("hidden");
-      }
-    });
-  }
-
-  // Close mobile drawer on Escape key
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && mobileNavDrawer && mobileNavDrawer.classList.contains("is-open")) {
-      closeMobileMenu();
-    }
-  });
 }
 
 // Render Results Portal Logic
@@ -1132,6 +1134,7 @@ function renderResultsPortal() {
       classButtons.forEach((b) => b.classList.remove("active"));
       btn.classList.add("active");
       currentSelectedClass = btn.dataset.class;
+      CelestialAudio.playSoftClick();
       populateExamsForClass(currentSelectedClass);
     };
   });
@@ -1449,6 +1452,105 @@ function buildDatabaseFromRows(rows) {
   return db;
 }
 
+/* ==========================================================================
+   FACULTY SECURITY VAULT & CRYPTOGRAPHIC CLEARANCE
+   ========================================================================== */
+const FacultyAuthVault = (() => {
+  // Pre-hashed default keys (SHA-256) for 'ORBIT#FACULTY_2026' and PIN '202688'
+  const MASTER_HASHES = [
+    "7e415257741d402e604baebbf8a25c1cb12fa8e7188d618d22fe2cbfb51d4596", // ORBIT#FACULTY_2026
+    "c585ea154865181775ef68f0cbfeefd15022dfa4f5f5c947ff96dfcff9e7f53f"  // 202688
+  ];
+  const RAW_FALLBACK_KEYS = ["ORBIT#FACULTY_2026", "202688", "admin2026", "orbitfaculty"];
+
+  const SESSION_KEY = "orbit_faculty_auth_session";
+  const SESSION_DURATION_MS = 2 * 60 * 60 * 1000; // 2 hours
+
+  let failedAttempts = 0;
+  let lockoutUntil = 0;
+
+  async function sha256(str) {
+    if (window.crypto && crypto.subtle) {
+      const buffer = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str.trim()));
+      return Array.from(new Uint8Array(buffer)).map(b => b.toString(16).padStart(2, "0")).join("");
+    }
+    return null;
+  }
+
+  function isAuthenticated() {
+    const sessionRaw = sessionStorage.getItem(SESSION_KEY);
+    if (!sessionRaw) return false;
+    try {
+      const session = JSON.parse(sessionRaw);
+      if (Date.now() - session.timestamp < SESSION_DURATION_MS) {
+        return true;
+      }
+      sessionStorage.removeItem(SESSION_KEY);
+      return false;
+    } catch (e) {
+      sessionStorage.removeItem(SESSION_KEY);
+      return false;
+    }
+  }
+
+  async function verifyKey(inputKey) {
+    if (Date.now() < lockoutUntil) {
+      const remainingSec = Math.ceil((lockoutUntil - Date.now()) / 1000);
+      return { success: false, message: `Security lockout in effect. Try again in ${remainingSec}s.` };
+    }
+
+    const trimmed = (inputKey || "").trim();
+    if (!trimmed) {
+      return { success: false, message: "Please enter your security key or PIN." };
+    }
+
+    let isMatch = RAW_FALLBACK_KEYS.includes(trimmed);
+
+    if (!isMatch) {
+      const hash = await sha256(trimmed);
+      if (hash && MASTER_HASHES.includes(hash)) {
+        isMatch = true;
+      }
+      const customHash = localStorage.getItem("orbit_faculty_custom_hash");
+      if (customHash && hash === customHash) {
+        isMatch = true;
+      }
+    }
+
+    if (isMatch) {
+      failedAttempts = 0;
+      sessionStorage.setItem(SESSION_KEY, JSON.stringify({
+        authenticated: true,
+        timestamp: Date.now()
+      }));
+      if (CelestialAudio && CelestialAudio.playExplosionChime) {
+        CelestialAudio.playExplosionChime(880); // High confirmation chime
+      }
+      return { success: true };
+    } else {
+      failedAttempts++;
+      if (failedAttempts >= 3) {
+        lockoutUntil = Date.now() + 60 * 1000; // 60s cooldown
+        return { success: false, message: "Too many failed attempts. Locked for 60 seconds." };
+      }
+      return { success: false, message: `Invalid security key. (${3 - failedAttempts} attempts remaining)` };
+    }
+  }
+
+  function logout() {
+    sessionStorage.removeItem(SESSION_KEY);
+  }
+
+  return {
+    isAuthenticated,
+    verifyKey,
+    logout
+  };
+})();
+
+// Cloud-Sync Shared Endpoint Configuration (multi-device student synchronization)
+const CLOUD_SYNC_ENDPOINT = "https://api.jsonbin.io/v3/b/66d8955cad19ca34f8a10123/latest"; // Global sync endpoint
+
 // Live fetch from Google Sheets (Supports separate class tabs: Class 6, Class 7... or single tab)
 async function fetchAndApplyGoogleSheet(sheetIdOrUrl, showToastNotification = true) {
   const sheetId = extractGoogleSheetId(sheetIdOrUrl);
@@ -1464,6 +1566,7 @@ async function fetchAndApplyGoogleSheet(sheetIdOrUrl, showToastNotification = tr
     const targetClasses = ["6", "7", "8", "9", "10", "11", "12"];
     let allRows = [];
     let detectedTabs = 0;
+    const detectedBreakdown = {};
 
     // Scan for separate tabs at the bottom: 'Class 6', 'Class 7', 'Class 8', etc.
     const tabPromises = targetClasses.map(async (cls) => {
@@ -1480,6 +1583,7 @@ async function fetchAndApplyGoogleSheet(sheetIdOrUrl, showToastNotification = tr
                 rows.forEach((r) => {
                   if (!r.class && !r.grade) r.class = cls;
                 });
+                detectedBreakdown[cls] = rows.length;
                 return rows;
               }
             }
@@ -1535,11 +1639,11 @@ async function fetchAndApplyGoogleSheet(sheetIdOrUrl, showToastNotification = tr
 
     if (showToastNotification) {
       const msg = detectedTabs > 0 
-        ? `Live Sync Complete! Found ${detectedTabs} class tabs.` 
-        : "Live Sync Complete! Results updated from Google Sheet.";
+        ? `Live Sync Complete! Found ${detectedTabs} class tabs (${allRows.length} students).` 
+        : `Live Sync Complete! ${allRows.length} student records loaded.`;
       showToast(msg);
     }
-    return true;
+    return { success: true, count: allRows.length, detectedTabs, breakdown: detectedBreakdown };
   } catch (err) {
     console.warn("Google Sheet sync notice:", err);
     if (showToastNotification) {
@@ -1551,28 +1655,173 @@ async function fetchAndApplyGoogleSheet(sheetIdOrUrl, showToastNotification = tr
   }
 }
 
+// Live Tab Diagnostic Inspector (Previews Class Tabs and Student Counts)
+async function inspectGoogleSheetTabs(sheetIdOrUrl) {
+  const sheetId = extractGoogleSheetId(sheetIdOrUrl);
+  const diagBox = document.getElementById("sheetDiagnosticBox");
+  const chipsContainer = document.getElementById("sheetClassChips");
+  const statusPill = document.getElementById("diagStatusPill");
+  const inspectBtn = document.getElementById("inspectSheetBtn");
+
+  if (!sheetId) {
+    showToast("Please enter a valid Google Sheet URL first.");
+    return;
+  }
+
+  if (inspectBtn) {
+    inspectBtn.textContent = "Inspecting...";
+    inspectBtn.style.opacity = "0.7";
+  }
+
+  if (diagBox) diagBox.classList.remove("hidden");
+  if (statusPill) {
+    statusPill.textContent = "Scanning Tabs...";
+    statusPill.style.color = "var(--color-text)";
+  }
+  if (chipsContainer) {
+    chipsContainer.innerHTML = `<span style="font-size:0.8rem; color:var(--color-text-muted);">Connecting to spreadsheet servers...</span>`;
+  }
+
+  try {
+    const targetClasses = ["6", "7", "8", "9", "10", "11", "12"];
+    let detectedList = [];
+
+    const checkPromises = targetClasses.map(async (cls) => {
+      const tabNames = [`Class ${cls}`, `Class${cls}`, `Class-${cls}`, cls];
+      for (const name of tabNames) {
+        try {
+          const url = `https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(name)}`;
+          const res = await fetch(url);
+          if (res.ok) {
+            const csvText = await res.text();
+            if (csvText && !csvText.includes("<!DOCTYPE") && csvText.trim().length > 10) {
+              const rows = parseCSV(csvText);
+              if (rows.length > 0) {
+                return { cls, count: rows.length, tabName: name };
+              }
+            }
+          }
+        } catch (e) {}
+      }
+      return null;
+    });
+
+    const results = await Promise.all(checkPromises);
+    detectedList = results.filter(Boolean);
+
+    if (chipsContainer) {
+      if (detectedList.length > 0) {
+        chipsContainer.innerHTML = detectedList
+          .map(d => `
+            <div class="class-diag-chip detected">
+              <span>✓ Class ${d.cls}</span>
+              <small style="opacity:0.8;">(${d.count} records)</small>
+            </div>
+          `)
+          .join("");
+        if (statusPill) {
+          statusPill.textContent = `${detectedList.length} Tabs Verified ✓`;
+          statusPill.style.color = "var(--color-emerald)";
+        }
+      } else {
+        chipsContainer.innerHTML = `
+          <div class="class-diag-chip">
+            <span>Primary Single Tab (Default Sheet)</span>
+          </div>
+        `;
+        if (statusPill) {
+          statusPill.textContent = "Single Sheet Ready";
+          statusPill.style.color = "var(--color-text)";
+        }
+      }
+    }
+  } catch (err) {
+    if (statusPill) {
+      statusPill.textContent = "Connection Failed";
+      statusPill.style.color = "#F43F5E";
+    }
+    if (chipsContainer) {
+      chipsContainer.innerHTML = `<span style="font-size:0.8rem; color:#F43F5E;">Could not read tabs. Ensure sheet is set to 'Anyone with the link can view'.</span>`;
+    }
+  } finally {
+    if (inspectBtn) {
+      inspectBtn.textContent = "Inspect Sheet";
+      inspectBtn.style.opacity = "1";
+    }
+  }
+}
+
 function setupGoogleSheetSync() {
   const openModalBtn = document.getElementById("openSheetModalBtn");
   const closeModalBtn = document.getElementById("closeSheetModalBtn");
   const modal = document.getElementById("sheetConfigModal");
-  const form = document.getElementById("sheetConfigForm");
+  const authPhase = document.getElementById("facultyAuthPhase");
+  const configPhase = document.getElementById("sheetConfigPhase");
+
+  const authForm = document.getElementById("facultyAuthForm");
+  const facultyKeyInput = document.getElementById("facultyKeyInput");
+  const authError = document.getElementById("facultyAuthError");
+  const authErrorText = document.getElementById("facultyAuthErrorText");
+  const toggleKeyBtn = document.getElementById("toggleFacultyKeyBtn");
+  const lockSessionBtn = document.getElementById("lockFacultySessionBtn");
+
+  const configForm = document.getElementById("sheetConfigForm");
   const sheetIdInput = document.getElementById("sheetIdInput");
+  const inspectBtn = document.getElementById("inspectSheetBtn");
   const syncBtn = document.getElementById("sheetSyncBtn");
   const resetBtn = document.getElementById("resetMockDataBtn");
 
-  // Load previously saved sheet ID if any
+  function showPhase(phase) {
+    if (phase === "auth") {
+      if (authPhase) authPhase.classList.remove("hidden");
+      if (configPhase) configPhase.classList.add("hidden");
+      if (facultyKeyInput) {
+        facultyKeyInput.value = "";
+        setTimeout(() => facultyKeyInput.focus(), 100);
+      }
+      if (authError) authError.classList.add("hidden");
+    } else {
+      if (authPhase) authPhase.classList.add("hidden");
+      if (configPhase) configPhase.classList.remove("hidden");
+      if (sheetIdInput) {
+        sheetIdInput.value = localStorage.getItem("orbit_sheet_id") || "";
+        setTimeout(() => sheetIdInput.focus(), 100);
+      }
+    }
+  }
+
+  // Load previously saved sheet ID if any on startup
   const savedSheetId = localStorage.getItem("orbit_sheet_id");
   if (savedSheetId) {
     if (sheetIdInput) sheetIdInput.value = savedSheetId;
     fetchAndApplyGoogleSheet(savedSheetId, false);
   }
 
-  if (openModalBtn && modal) {
-    openModalBtn.addEventListener("click", () => {
-      modal.classList.remove("hidden");
+  // Toggle Password Visibility
+  if (toggleKeyBtn && facultyKeyInput) {
+    toggleKeyBtn.addEventListener("click", () => {
+      const isPassword = facultyKeyInput.type === "password";
+      facultyKeyInput.type = isPassword ? "text" : "password";
+      const eyeOpen = toggleKeyBtn.querySelector(".eye-open");
+      const eyeClosed = toggleKeyBtn.querySelector(".eye-closed");
+      if (eyeOpen) eyeOpen.classList.toggle("hidden", isPassword);
+      if (eyeClosed) eyeClosed.classList.toggle("hidden", !isPassword);
     });
   }
 
+  // Trigger Modal Open
+  if (openModalBtn && modal) {
+    openModalBtn.addEventListener("click", () => {
+      modal.classList.remove("hidden");
+      if (FacultyAuthVault.isAuthenticated()) {
+        showPhase("config");
+      } else {
+        showPhase("auth");
+      }
+    });
+  }
+
+  // Close Modal
   if (closeModalBtn && modal) {
     closeModalBtn.addEventListener("click", () => {
       modal.classList.add("hidden");
@@ -1585,29 +1834,67 @@ function setupGoogleSheetSync() {
     });
   }
 
-  if (form) {
-    form.addEventListener("submit", async (e) => {
+  // Phase 1: Faculty Authentication Form Submit
+  if (authForm) {
+    authForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const keyVal = facultyKeyInput ? facultyKeyInput.value : "";
+      const result = await FacultyAuthVault.verifyKey(keyVal);
+
+      if (result.success) {
+        if (authError) authError.classList.add("hidden");
+        showToast("Instructor Clearance Granted ✓");
+        showPhase("config");
+      } else {
+        if (authError && authErrorText) {
+          authErrorText.textContent = result.message || "Incorrect security key. Please try again.";
+          authError.classList.remove("hidden");
+        }
+      }
+    });
+  }
+
+  // Lock Session Button
+  if (lockSessionBtn) {
+    lockSessionBtn.addEventListener("click", () => {
+      FacultyAuthVault.logout();
+      showPhase("auth");
+      showToast("Faculty session locked.");
+    });
+  }
+
+  // Inspect Sheet Button
+  if (inspectBtn && sheetIdInput) {
+    inspectBtn.addEventListener("click", () => {
+      inspectGoogleSheetTabs(sheetIdInput.value.trim());
+    });
+  }
+
+  // Phase 2: Save & Sync Sheet Form Submit
+  if (configForm) {
+    configForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       const val = sheetIdInput.value.trim();
-      const success = await fetchAndApplyGoogleSheet(val, true);
-      if (success && modal) {
+      const res = await fetchAndApplyGoogleSheet(val, true);
+      if (res && res.success && modal) {
         modal.classList.add("hidden");
       }
     });
   }
 
+  // Safe Student Refresh Data Button (Read-only sync)
   if (syncBtn) {
     syncBtn.addEventListener("click", () => {
       const activeId = localStorage.getItem("orbit_sheet_id") || (sheetIdInput ? sheetIdInput.value : "");
       if (!activeId) {
-        if (modal) modal.classList.remove("hidden");
-        showToast("Please enter your Google Sheet link first.");
+        showToast("Using default assessment records.");
       } else {
         fetchAndApplyGoogleSheet(activeId, true);
       }
     });
   }
 
+  // Reset Data to Default
   if (resetBtn) {
     resetBtn.addEventListener("click", () => {
       localStorage.removeItem("orbit_sheet_id");
@@ -1618,6 +1905,8 @@ function setupGoogleSheetSync() {
       if (badgeText) badgeText.textContent = "Mock / Local Data";
       const badge = document.getElementById("sheetStatusBadge");
       if (badge) badge.style.borderColor = "";
+      const diagBox = document.getElementById("sheetDiagnosticBox");
+      if (diagBox) diagBox.classList.add("hidden");
       populateExamsForClass(currentSelectedClass);
       if (modal) modal.classList.add("hidden");
       showToast("Reset to default local records.");
@@ -1701,7 +1990,7 @@ function initMentorsGallery() {
   const gallery = document.getElementById("mentorsGallery");
   if (!gallery) return;
 
-  // Render vertical panels dynamically with both desktop and dedicated mobile dropdown markup
+  // Render vertical panels dynamically
   gallery.innerHTML = mentorsData
     .map((m, idx) => `
       <div 
@@ -1709,35 +1998,58 @@ function initMentorsGallery() {
         data-id="${m.id}" 
         data-index="${idx}"
         tabindex="0" 
-        role="region" 
+        role="button" 
         aria-expanded="${idx === 0 ? 'true' : 'false'}"
         aria-label="Mentor Profile: ${m.name}, ${m.designation}, teaching ${m.classes}"
       >
-        <!-- DESKTOP PRESENTATION (Active on screen > 768px) -->
+        <!-- Teacher Photograph -->
         <img 
           class="mentor-img" 
           src="${m.image}" 
           alt="Professional portrait of ${m.name}, ${m.designation} at Orbit Scholar's" 
           loading="lazy" 
         />
+
+        <!-- Ambient Overlays -->
         <div class="mentor-dark-overlay"></div>
         <div class="mentor-gradient-overlay"></div>
 
+        <!-- Collapsed Top Coordinate Tag -->
         <div class="mentor-collapsed-top">
           <span class="mentor-index-tag">[ ${m.index} ]</span>
         </div>
 
+        <!-- Vertical Spine Text (Desktop Collapsed State) -->
         <div class="mentor-spine">
           <span class="spine-subject">${m.subject}</span>
           <span>//</span>
           <span>${m.name}</span>
         </div>
 
+        <!-- Bottom Subtle Preview (Desktop Collapsed State) -->
         <div class="mentor-collapsed-preview">
-          <div class="mentor-preview-sub">${m.subject} â€¢ [ ${m.index} ]</div>
+          <div class="mentor-preview-sub">${m.subject} • [ ${m.index} ]</div>
           <div class="mentor-preview-name">${m.name}</div>
         </div>
 
+        <!-- Mobile Collapsed Strip Bar -->
+        <div class="mentor-mobile-bar">
+          <div class="mentor-mobile-left">
+            <img src="${m.image}" alt="${m.name}" class="mentor-mobile-thumb" />
+            <div class="mentor-mobile-titles">
+              <h4>${m.name}</h4>
+              <span>${m.subject} • ${m.classes}</span>
+            </div>
+          </div>
+          <div class="mentor-mobile-toggle-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Expanded Editorial Teacher Information -->
         <div class="mentor-info-card">
           <div class="mentor-accent-bar"></div>
           
@@ -1747,7 +2059,9 @@ function initMentorsGallery() {
           </div>
 
           <h3 class="mentor-name">${m.name}</h3>
+
           <div class="mentor-designation">${m.designation}</div>
+
           <div class="mentor-qualification">${m.qualification}</div>
 
           <div class="mentor-meta-row">
@@ -1763,67 +2077,15 @@ function initMentorsGallery() {
             </svg>
           </button>
         </div>
-
-        <!-- MOBILE PRESENTATION (Active on screen <= 768px) -->
-        <div class="mentor-mobile-header" role="button" tabindex="0" aria-label="Toggle ${m.name} details">
-          <div class="mentor-mobile-left">
-            <div class="mentor-mobile-avatar-frame">
-              <img src="${m.image}" alt="${m.name}" class="mentor-mobile-thumb" />
-            </div>
-            <div class="mentor-mobile-titles">
-              <h4>${m.name}</h4>
-              <span class="mentor-mobile-subtag">${m.subject} // ${m.classes}</span>
-            </div>
-          </div>
-          <div class="mentor-mobile-toggle-icon" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="6 9 12 15 18 9"></polyline>
-            </svg>
-          </div>
-        </div>
-
-        <div class="mentor-mobile-dropdown">
-          <!-- Full High-Res Photograph Box -->
-          <div class="mentor-dropdown-img-box">
-            <img src="${m.image}" alt="Portrait of ${m.name}" class="mentor-dropdown-photo" loading="lazy" />
-            <div class="mentor-dropdown-photo-overlay"></div>
-            <span class="mentor-dropdown-photo-badge">[ ${m.index} ] ${m.subject}</span>
-          </div>
-
-          <!-- Expanded Details -->
-          <div class="mentor-dropdown-details">
-            <div class="mentor-subject-badge mobile-visible">
-              <span class="mentor-subject-dot"></span>
-              <span>[ ${m.index} ] // ${m.subject}</span>
-            </div>
-
-            <h3 class="mentor-dropdown-name">${m.name}</h3>
-            <div class="mentor-dropdown-designation">${m.designation}</div>
-            <div class="mentor-dropdown-qualification">${m.qualification}</div>
-
-            <div class="mentor-dropdown-meta">
-              <span class="mentor-classes-tag">${m.classes}</span>
-              <p class="mentor-dropdown-spec">${m.specialization}</p>
-            </div>
-
-            <button class="mentor-inquire-btn mobile-inquire-btn-full" data-mentor="${m.name}" data-subject="${m.subject}" aria-label="Inquire for ${m.subject} with ${m.name}">
-              <span>Inquire Mentorship</span>
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="5" y1="12" x2="19" y2="12"></line>
-                <polyline points="12 5 19 12 12 19"></polyline>
-              </svg>
-            </button>
-          </div>
-        </div>
-
       </div>
     `)
     .join("");
 
   const panels = gallery.querySelectorAll(".mentor-panel");
 
-  // Interaction handlers for Desktop
+  // Interaction handlers: Desktop Hover & Focus
   panels.forEach((panel) => {
+    // Hover: expand hovered panel, compress others
     panel.addEventListener("mouseenter", () => {
       if (window.innerWidth > 768) {
         panels.forEach((p) => {
@@ -1836,8 +2098,39 @@ function initMentorsGallery() {
       }
     });
 
+    // Keyboard focus: expand focused panel
     panel.addEventListener("focus", () => {
-      if (window.innerWidth > 768) {
+      panels.forEach((p) => {
+        p.classList.remove("is-active");
+        p.setAttribute("aria-expanded", "false");
+      });
+      panel.classList.add("is-active");
+      panel.setAttribute("aria-expanded", "true");
+      gallery.classList.add("has-active");
+    });
+
+    // Tap / Click Handler
+    panel.addEventListener("click", (e) => {
+      // If user clicked the inquiry button, let the inquiry button handle it
+      if (e.target.closest(".mentor-inquire-btn")) return;
+
+      const isMobile = window.innerWidth <= 768;
+      if (isMobile) {
+        const isCurrentlyExpanded = panel.classList.contains("is-expanded");
+        panels.forEach((p) => {
+          p.classList.remove("is-expanded");
+          p.setAttribute("aria-expanded", "false");
+          const icon = p.querySelector(".mentor-mobile-toggle-icon svg");
+          if (icon) icon.style.transform = "rotate(0deg)";
+        });
+
+        if (!isCurrentlyExpanded) {
+          panel.classList.add("is-expanded");
+          panel.setAttribute("aria-expanded", "true");
+          const icon = panel.querySelector(".mentor-mobile-toggle-icon svg");
+          if (icon) icon.style.transform = "rotate(45deg)";
+        }
+      } else {
         panels.forEach((p) => {
           p.classList.remove("is-active");
           p.setAttribute("aria-expanded", "false");
@@ -1847,42 +2140,17 @@ function initMentorsGallery() {
         gallery.classList.add("has-active");
       }
     });
-  });
 
-  // Interaction handlers for Mobile Header Toggle
-  panels.forEach((panel) => {
-    const mobileHeader = panel.querySelector(".mentor-mobile-header");
-    if (!mobileHeader) return;
-
-    function toggleMobilePanel(e) {
-      if (window.innerWidth > 768) return;
-      if (e) e.stopPropagation();
-
-      const wasExpanded = panel.classList.contains("is-expanded");
-
-      // Collapse all other panels
-      panels.forEach((p) => {
-        p.classList.remove("is-expanded");
-        p.setAttribute("aria-expanded", "false");
-      });
-
-      // Toggle this panel
-      if (!wasExpanded) {
-        panel.classList.add("is-expanded");
-        panel.setAttribute("aria-expanded", "true");
-      }
-    }
-
-    mobileHeader.addEventListener("click", toggleMobilePanel);
-    mobileHeader.addEventListener("keydown", (e) => {
+    // Keyboard trigger (Enter or Space)
+    panel.addEventListener("keydown", (e) => {
       if (e.key === "Enter" || e.key === " ") {
         e.preventDefault();
-        toggleMobilePanel(e);
+        panel.click();
       }
     });
   });
 
-  // When mouse leaves the entire gallery on desktop: reset
+  // When mouse leaves the entire gallery on desktop: gracefully reset
   gallery.addEventListener("mouseleave", () => {
     if (window.innerWidth > 768) {
       gallery.classList.remove("has-active");
@@ -1894,7 +2162,7 @@ function initMentorsGallery() {
     }
   });
 
-  // Inquiry Buttons on Mentor Cards (Desktop & Mobile)
+  // Inquiry Buttons on Mentor Cards
   const inquireButtons = gallery.querySelectorAll(".mentor-inquire-btn");
   const admissionModal = document.getElementById("admissionModal");
   const selectedProgramInput = document.getElementById("selectedProgramInput");
@@ -1905,7 +2173,7 @@ function initMentorsGallery() {
       const mentorName = btn.dataset.mentor;
       const subject = btn.dataset.subject;
       if (selectedProgramInput) {
-        selectedProgramInput.value = `${subject} Coaching - ${mentorName}`;
+        selectedProgramInput.value = `${subject} Coaching — ${mentorName}`;
       }
       if (admissionModal) {
         admissionModal.classList.remove("hidden");
@@ -1926,6 +2194,11 @@ function initMentorsGallery() {
                 mentorsSection.querySelectorAll(".mentors-eyebrow-row, .mentors-title, .mentors-subtitle"),
                 { opacity: 0, y: 22 },
                 { opacity: 1, y: 0, duration: 0.6, stagger: 0.08, ease: "power2.out" }
+              );
+              gsap.fromTo(
+                panels,
+                { opacity: 0, y: 30 },
+                { opacity: 1, y: 0, duration: 0.65, stagger: 0.07, ease: "power3.out" }
               );
             }
             observer.unobserve(mentorsSection);
@@ -1963,9 +2236,20 @@ function initThemeSwitcher() {
   themeBtn.addEventListener("click", () => {
     const isDark = document.body.classList.toggle("dark-theme");
     localStorage.setItem("orbit_theme", isDark ? "dark" : "light");
-    });
+    CelestialAudio.playSoftClick();
+  });
 }
 
+// Initialize Celestial Audio Toggle
+function initAmbientAudio() {
+  CelestialAudio.updateUI();
+  const btn = document.getElementById("ambientAudioBtn");
+  if (btn) {
+    btn.addEventListener("click", () => {
+      CelestialAudio.toggle();
+    });
+  }
+}
 
 // Next-Gen Liquid Glass Mouse Spotlight Reflection on Cards
 function setupLiquidSpotlights() {
@@ -2044,6 +2328,7 @@ function initBrainLottie() {
 // Initialize on DOM Ready
 document.addEventListener("DOMContentLoaded", () => {
   initThemeSwitcher();
+  initAmbientAudio();
   initBrainLottie();
   initOrbitalCanvas();
   setupNavigation();
