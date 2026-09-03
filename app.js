@@ -1701,7 +1701,7 @@ function initMentorsGallery() {
   const gallery = document.getElementById("mentorsGallery");
   if (!gallery) return;
 
-  // Render vertical panels dynamically
+  // Render vertical panels dynamically with both desktop and dedicated mobile dropdown markup
   gallery.innerHTML = mentorsData
     .map((m, idx) => `
       <div 
@@ -1709,58 +1709,35 @@ function initMentorsGallery() {
         data-id="${m.id}" 
         data-index="${idx}"
         tabindex="0" 
-        role="button" 
+        role="region" 
         aria-expanded="${idx === 0 ? 'true' : 'false'}"
         aria-label="Mentor Profile: ${m.name}, ${m.designation}, teaching ${m.classes}"
       >
-        <!-- Teacher Photograph -->
+        <!-- DESKTOP PRESENTATION (Active on screen > 768px) -->
         <img 
           class="mentor-img" 
           src="${m.image}" 
           alt="Professional portrait of ${m.name}, ${m.designation} at Orbit Scholar's" 
           loading="lazy" 
         />
-
-        <!-- Ambient Overlays -->
         <div class="mentor-dark-overlay"></div>
         <div class="mentor-gradient-overlay"></div>
 
-        <!-- Collapsed Top Coordinate Tag -->
         <div class="mentor-collapsed-top">
           <span class="mentor-index-tag">[ ${m.index} ]</span>
         </div>
 
-        <!-- Vertical Spine Text (Desktop Collapsed State) -->
         <div class="mentor-spine">
           <span class="spine-subject">${m.subject}</span>
           <span>//</span>
           <span>${m.name}</span>
         </div>
 
-        <!-- Bottom Subtle Preview (Desktop Collapsed State) -->
         <div class="mentor-collapsed-preview">
-          <div class="mentor-preview-sub">${m.subject} • [ ${m.index} ]</div>
+          <div class="mentor-preview-sub">${m.subject} â€¢ [ ${m.index} ]</div>
           <div class="mentor-preview-name">${m.name}</div>
         </div>
 
-        <!-- Mobile Collapsed Strip Bar -->
-        <div class="mentor-mobile-bar">
-          <div class="mentor-mobile-left">
-            <img src="${m.image}" alt="${m.name}" class="mentor-mobile-thumb" />
-            <div class="mentor-mobile-titles">
-              <h4>${m.name}</h4>
-              <span>${m.subject} • ${m.classes}</span>
-            </div>
-          </div>
-          <div class="mentor-mobile-toggle-icon" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="12" y1="5" x2="12" y2="19"></line>
-              <line x1="5" y1="12" x2="19" y2="12"></line>
-            </svg>
-          </div>
-        </div>
-
-        <!-- Expanded Editorial Teacher Information -->
         <div class="mentor-info-card">
           <div class="mentor-accent-bar"></div>
           
@@ -1770,9 +1747,7 @@ function initMentorsGallery() {
           </div>
 
           <h3 class="mentor-name">${m.name}</h3>
-
           <div class="mentor-designation">${m.designation}</div>
-
           <div class="mentor-qualification">${m.qualification}</div>
 
           <div class="mentor-meta-row">
@@ -1788,15 +1763,67 @@ function initMentorsGallery() {
             </svg>
           </button>
         </div>
+
+        <!-- MOBILE PRESENTATION (Active on screen <= 768px) -->
+        <div class="mentor-mobile-header" role="button" tabindex="0" aria-label="Toggle ${m.name} details">
+          <div class="mentor-mobile-left">
+            <div class="mentor-mobile-avatar-frame">
+              <img src="${m.image}" alt="${m.name}" class="mentor-mobile-thumb" />
+            </div>
+            <div class="mentor-mobile-titles">
+              <h4>${m.name}</h4>
+              <span class="mentor-mobile-subtag">${m.subject} // ${m.classes}</span>
+            </div>
+          </div>
+          <div class="mentor-mobile-toggle-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </div>
+        </div>
+
+        <div class="mentor-mobile-dropdown">
+          <!-- Full High-Res Photograph Box -->
+          <div class="mentor-dropdown-img-box">
+            <img src="${m.image}" alt="Portrait of ${m.name}" class="mentor-dropdown-photo" loading="lazy" />
+            <div class="mentor-dropdown-photo-overlay"></div>
+            <span class="mentor-dropdown-photo-badge">[ ${m.index} ] ${m.subject}</span>
+          </div>
+
+          <!-- Expanded Details -->
+          <div class="mentor-dropdown-details">
+            <div class="mentor-subject-badge mobile-visible">
+              <span class="mentor-subject-dot"></span>
+              <span>[ ${m.index} ] // ${m.subject}</span>
+            </div>
+
+            <h3 class="mentor-dropdown-name">${m.name}</h3>
+            <div class="mentor-dropdown-designation">${m.designation}</div>
+            <div class="mentor-dropdown-qualification">${m.qualification}</div>
+
+            <div class="mentor-dropdown-meta">
+              <span class="mentor-classes-tag">${m.classes}</span>
+              <p class="mentor-dropdown-spec">${m.specialization}</p>
+            </div>
+
+            <button class="mentor-inquire-btn mobile-inquire-btn-full" data-mentor="${m.name}" data-subject="${m.subject}" aria-label="Inquire for ${m.subject} with ${m.name}">
+              <span>Inquire Mentorship</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </button>
+          </div>
+        </div>
+
       </div>
     `)
     .join("");
 
   const panels = gallery.querySelectorAll(".mentor-panel");
 
-  // Interaction handlers: Desktop Hover & Focus
+  // Interaction handlers for Desktop
   panels.forEach((panel) => {
-    // Hover: expand hovered panel, compress others
     panel.addEventListener("mouseenter", () => {
       if (window.innerWidth > 768) {
         panels.forEach((p) => {
@@ -1809,39 +1836,8 @@ function initMentorsGallery() {
       }
     });
 
-    // Keyboard focus: expand focused panel
     panel.addEventListener("focus", () => {
-      panels.forEach((p) => {
-        p.classList.remove("is-active");
-        p.setAttribute("aria-expanded", "false");
-      });
-      panel.classList.add("is-active");
-      panel.setAttribute("aria-expanded", "true");
-      gallery.classList.add("has-active");
-    });
-
-    // Tap / Click Handler
-    panel.addEventListener("click", (e) => {
-      // If user clicked the inquiry button, let the inquiry button handle it
-      if (e.target.closest(".mentor-inquire-btn")) return;
-
-      const isMobile = window.innerWidth <= 768;
-      if (isMobile) {
-        const isCurrentlyExpanded = panel.classList.contains("is-expanded");
-        panels.forEach((p) => {
-          p.classList.remove("is-expanded");
-          p.setAttribute("aria-expanded", "false");
-          const icon = p.querySelector(".mentor-mobile-toggle-icon svg");
-          if (icon) icon.style.transform = "rotate(0deg)";
-        });
-
-        if (!isCurrentlyExpanded) {
-          panel.classList.add("is-expanded");
-          panel.setAttribute("aria-expanded", "true");
-          const icon = panel.querySelector(".mentor-mobile-toggle-icon svg");
-          if (icon) icon.style.transform = "rotate(45deg)";
-        }
-      } else {
+      if (window.innerWidth > 768) {
         panels.forEach((p) => {
           p.classList.remove("is-active");
           p.setAttribute("aria-expanded", "false");
@@ -1851,17 +1847,42 @@ function initMentorsGallery() {
         gallery.classList.add("has-active");
       }
     });
+  });
 
-    // Keyboard trigger (Enter or Space)
-    panel.addEventListener("keydown", (e) => {
+  // Interaction handlers for Mobile Header Toggle
+  panels.forEach((panel) => {
+    const mobileHeader = panel.querySelector(".mentor-mobile-header");
+    if (!mobileHeader) return;
+
+    function toggleMobilePanel(e) {
+      if (window.innerWidth > 768) return;
+      if (e) e.stopPropagation();
+
+      const wasExpanded = panel.classList.contains("is-expanded");
+
+      // Collapse all other panels
+      panels.forEach((p) => {
+        p.classList.remove("is-expanded");
+        p.setAttribute("aria-expanded", "false");
+      });
+
+      // Toggle this panel
+      if (!wasExpanded) {
+        panel.classList.add("is-expanded");
+        panel.setAttribute("aria-expanded", "true");
+      }
+    }
+
+    mobileHeader.addEventListener("click", toggleMobilePanel);
+    mobileHeader.addEventListener("keydown", (e) => {
       if (e.key === "Enter" || e.key === " ") {
         e.preventDefault();
-        panel.click();
+        toggleMobilePanel(e);
       }
     });
   });
 
-  // When mouse leaves the entire gallery on desktop: gracefully reset
+  // When mouse leaves the entire gallery on desktop: reset
   gallery.addEventListener("mouseleave", () => {
     if (window.innerWidth > 768) {
       gallery.classList.remove("has-active");
@@ -1873,7 +1894,7 @@ function initMentorsGallery() {
     }
   });
 
-  // Inquiry Buttons on Mentor Cards
+  // Inquiry Buttons on Mentor Cards (Desktop & Mobile)
   const inquireButtons = gallery.querySelectorAll(".mentor-inquire-btn");
   const admissionModal = document.getElementById("admissionModal");
   const selectedProgramInput = document.getElementById("selectedProgramInput");
@@ -1884,7 +1905,7 @@ function initMentorsGallery() {
       const mentorName = btn.dataset.mentor;
       const subject = btn.dataset.subject;
       if (selectedProgramInput) {
-        selectedProgramInput.value = `${subject} Coaching — ${mentorName}`;
+        selectedProgramInput.value = `${subject} Coaching - ${mentorName}`;
       }
       if (admissionModal) {
         admissionModal.classList.remove("hidden");
@@ -1905,11 +1926,6 @@ function initMentorsGallery() {
                 mentorsSection.querySelectorAll(".mentors-eyebrow-row, .mentors-title, .mentors-subtitle"),
                 { opacity: 0, y: 22 },
                 { opacity: 1, y: 0, duration: 0.6, stagger: 0.08, ease: "power2.out" }
-              );
-              gsap.fromTo(
-                panels,
-                { opacity: 0, y: 30 },
-                { opacity: 1, y: 0, duration: 0.65, stagger: 0.07, ease: "power3.out" }
               );
             }
             observer.unobserve(mentorsSection);
