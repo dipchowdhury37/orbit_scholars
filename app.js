@@ -1,5 +1,5 @@
-/* ==========================================================================
-   ORBIT SCHOLAR'S — APPLICATION LOGIC
+﻿/* ==========================================================================
+   ORBIT SCHOLAR'S â€” APPLICATION LOGIC
    ========================================================================== */
 
 // Mock Database of Exam Results for Class 6 to 12
@@ -7,7 +7,7 @@ const mockExamsDatabase = {
   "6": [
     {
       id: "6_w14",
-      title: "Weekly Assessment #14 — Mathematics & General Science",
+      title: "Weekly Assessment #14 â€” Mathematics & General Science",
       date: "Aug 24, 2026",
       subject: "Math & Science",
       fullMarks: 100,
@@ -26,7 +26,7 @@ const mockExamsDatabase = {
     },
     {
       id: "6_m03",
-      title: "Monthly Mock Test #3 — Full Syllabus Diagnostic",
+      title: "Monthly Mock Test #3 â€” Full Syllabus Diagnostic",
       date: "Aug 10, 2026",
       subject: "Comprehensive",
       fullMarks: 100,
@@ -40,7 +40,7 @@ const mockExamsDatabase = {
   "7": [
     {
       id: "7_w14",
-      title: "Weekly Assessment #14 — Algebra & Physics Basics",
+      title: "Weekly Assessment #14 â€” Algebra & Physics Basics",
       date: "Aug 24, 2026",
       subject: "Math & Physics",
       fullMarks: 100,
@@ -57,7 +57,7 @@ const mockExamsDatabase = {
   "8": [
     {
       id: "8_w14",
-      title: "Weekly Assessment #14 — Physical Science & Geometry",
+      title: "Weekly Assessment #14 â€” Physical Science & Geometry",
       date: "Aug 24, 2026",
       subject: "Science & Geometry",
       fullMarks: 100,
@@ -72,7 +72,7 @@ const mockExamsDatabase = {
   "9": [
     {
       id: "9_w14",
-      title: "Weekly Assessment #14 — Higher Math & Chemistry",
+      title: "Weekly Assessment #14 â€” Higher Math & Chemistry",
       date: "Aug 24, 2026",
       subject: "Higher Math & Chem",
       fullMarks: 100,
@@ -104,7 +104,7 @@ const mockExamsDatabase = {
   "11": [
     {
       id: "11_w14",
-      title: "Weekly Physics Test — Mechanics & Vector Calculus",
+      title: "Weekly Physics Test â€” Mechanics & Vector Calculus",
       date: "Aug 24, 2026",
       subject: "Physics 1st Paper",
       fullMarks: 100,
@@ -118,7 +118,7 @@ const mockExamsDatabase = {
   "12": [
     {
       id: "12_final",
-      title: "HSC Final Model Test Series — Organic Chem & Calculus",
+      title: "HSC Final Model Test Series â€” Organic Chem & Calculus",
       date: "Aug 20, 2026",
       subject: "Chemistry & Mathematics",
       fullMarks: 100,
@@ -1076,7 +1076,7 @@ function updateResultsTable() {
       <div class="rank-badge-circle ${rankClasses[idx]}">${rankBadges[idx]}</div>
       <div class="podium-details">
         <h4>${std.name}</h4>
-        <p>Roll #${std.roll} • ${std.classSec}</p>
+        <p>Roll #${std.roll} â€¢ ${std.classSec}</p>
       </div>
       <div class="podium-score">
         <div class="score-num">${std.marks}</div>
@@ -1567,13 +1567,13 @@ async function inspectGoogleSheetTabs(sheetIdOrUrl) {
         chipsContainer.innerHTML = detectedList
           .map(d => `
             <div class="class-diag-chip detected">
-              <span>✓ Class ${d.cls}</span>
+              <span>âœ“ Class ${d.cls}</span>
               <small style="opacity:0.8;">(${d.count} records)</small>
             </div>
           `)
           .join("");
         if (statusPill) {
-          statusPill.textContent = `${detectedList.length} Tabs Verified ✓`;
+          statusPill.textContent = `${detectedList.length} Tabs Verified âœ“`;
           statusPill.style.color = "var(--color-emerald)";
         }
       } else {
@@ -1696,7 +1696,7 @@ function setupGoogleSheetSync() {
 
       if (result.success) {
         if (authError) authError.classList.add("hidden");
-        showToast("Instructor Clearance Granted ✓");
+        showToast("Instructor Clearance Granted âœ“");
         showPhase("config");
       } else {
         if (authError && authErrorText) {
@@ -1778,7 +1778,7 @@ const mentorsData = [
     subject: "Physics",
     designation: "Senior Physics Instructor",
     qualification: "B.Sc. in EEE",
-    classes: "Classes 9–12",
+    classes: "Classes 9â€“12",
     specialization: "Classical Mechanics, Electrodynamics & Board Prep",
     image: "assets/mentors/mahmud_hasan.jpg"
   },
@@ -1789,7 +1789,7 @@ const mentorsData = [
     subject: "Mathematics",
     designation: "Lead Mathematics Instructor",
     qualification: "M.Sc. in Mathematics",
-    classes: "Classes 8–12",
+    classes: "Classes 8â€“12",
     specialization: "Higher Mathematics & Analytical Problem Solving",
     image: "assets/mentors/rahim_ahmed.jpg"
   },
@@ -1800,7 +1800,7 @@ const mentorsData = [
     subject: "Chemistry",
     designation: "Senior Chemistry Specialist",
     qualification: "B.Sc. in Chemistry",
-    classes: "Classes 9–12",
+    classes: "Classes 9â€“12",
     specialization: "Organic Chemistry, Chemical Bonding & Lab Concepts",
     image: "assets/mentors/nusrat_jahan.jpg"
   },
@@ -1811,7 +1811,7 @@ const mentorsData = [
     subject: "English",
     designation: "Lead English Mentor",
     qualification: "M.A. in English",
-    classes: "Classes 6–12",
+    classes: "Classes 6â€“12",
     specialization: "Academic Grammar, Creative Writing & Comprehension",
     image: "assets/mentors/fahim_kabir.jpg"
   },
@@ -1822,7 +1822,7 @@ const mentorsData = [
     subject: "Biology",
     designation: "Senior Biology Faculty",
     qualification: "B.Sc. in Biology",
-    classes: "Classes 9–12",
+    classes: "Classes 9â€“12",
     specialization: "Human Physiology, Genetics & Cell Biology",
     image: "assets/mentors/sadia_islam.jpg"
   },
@@ -1833,7 +1833,7 @@ const mentorsData = [
     subject: "General Science",
     designation: "Junior Foundation Science Mentor",
     qualification: "B.Sc. in Natural Sciences",
-    classes: "Classes 6–8",
+    classes: "Classes 6â€“8",
     specialization: "Integrated Science & Scientific Logical Foundations",
     image: "assets/mentors/tanvir_hassan.jpg"
   }
@@ -1881,7 +1881,7 @@ function initMentorsGallery() {
 
         <!-- Bottom Subtle Preview (Desktop Collapsed State) -->
         <div class="mentor-collapsed-preview">
-          <div class="mentor-preview-sub">${m.subject} • [ ${m.index} ]</div>
+          <div class="mentor-preview-sub">${m.subject} â€¢ [ ${m.index} ]</div>
           <div class="mentor-preview-name">${m.name}</div>
         </div>
 
@@ -1891,7 +1891,7 @@ function initMentorsGallery() {
             <img src="${m.image}" alt="${m.name}" class="mentor-mobile-thumb" />
             <div class="mentor-mobile-titles">
               <h4>${m.name}</h4>
-              <span>${m.subject} • ${m.classes}</span>
+              <span>${m.subject} â€¢ ${m.classes}</span>
             </div>
           </div>
           <div class="mentor-mobile-toggle-icon" aria-hidden="true">
@@ -2026,7 +2026,7 @@ function initMentorsGallery() {
       const mentorName = btn.dataset.mentor;
       const subject = btn.dataset.subject;
       if (selectedProgramInput) {
-        selectedProgramInput.value = `${subject} Coaching — ${mentorName}`;
+        selectedProgramInput.value = `${subject} Coaching â€” ${mentorName}`;
       }
       if (admissionModal) {
         admissionModal.classList.remove("hidden");
@@ -2172,13 +2172,21 @@ function initBrainLottie() {
 }
 
 // Initialize on DOM Ready
-document.addEventListener("DOMContentLoaded", () => {
-  initThemeSwitcher();
-  initBrainLottie();
-  initOrbitalCanvas();
-  setupNavigation();
-  initMentorsGallery();
-  setupLiquidSpotlights();
-  setupInquiryModals();
-  setupGoogleSheetSync();
-});
+// Robust Application Initialization
+function initApp() {
+  try { initThemeSwitcher(); } catch (e) { console.warn("Theme init error:", e); }
+  try { initBrainLottie(); } catch (e) { console.warn("Lottie init error:", e); }
+  try { initOrbitalCanvas(); } catch (e) { console.warn("Canvas init error:", e); }
+  try { setupNavigation(); } catch (e) { console.warn("Nav init error:", e); }
+  try { initMentorsGallery(); } catch (e) { console.warn("Mentors init error:", e); }
+  try { setupLiquidSpotlights(); } catch (e) { console.warn("Spotlights init error:", e); }
+  try { setupInquiryModals(); } catch (e) { console.warn("Modals init error:", e); }
+  try { setupGoogleSheetSync(); } catch (e) { console.warn("Sheet sync error:", e); }
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", initApp);
+} else {
+  initApp();
+}
+
