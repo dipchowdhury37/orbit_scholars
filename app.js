@@ -890,14 +890,19 @@ function setupNavigation() {
   const headerContactBtn = document.getElementById("headerContactBtn");
   const verticalSideLink = document.getElementById("verticalSideLink");
 
-  // Ensure all sections are displayed in one continuous liquid glass layout
+  const backToHomeFromResultsBtn = document.getElementById("backToHomeFromResultsBtn");
+  const backToHomeFromCoursesBtn = document.getElementById("backToHomeFromCoursesBtn");
+
+  // Default Landing State: Hero, Mentors, and Campus Location are visible on the first page.
+  // Results and Courses views load dynamically on-demand without page reload.
   if (heroView) heroView.style.display = "flex";
   if (mentorsSection) mentorsSection.style.display = "block";
-  if (resultsView) resultsView.classList.remove("hidden");
-  if (discoverView) discoverView.classList.remove("hidden");
+  if (contactSection) contactSection.style.display = "block";
+  if (resultsView) resultsView.style.display = "none";
+  if (discoverView) discoverView.style.display = "none";
   document.body.classList.add("hero-active");
 
-  // Populate results portal immediately on load
+  // Pre-render results portal data in background
   renderResultsPortal();
 
   function smoothScrollTo(el) {
@@ -911,25 +916,51 @@ function setupNavigation() {
     });
   }
 
+  function showResultsPortal() {
+    if (resultsView) {
+      resultsView.style.display = "block";
+      if (discoverView) discoverView.style.display = "none";
+      setTimeout(() => smoothScrollTo(resultsView), 50);
+    }
+  }
+
+  function showDiscoverPortal() {
+    if (discoverView) {
+      discoverView.style.display = "block";
+      if (resultsView) resultsView.style.display = "none";
+      setTimeout(() => smoothScrollTo(discoverView), 50);
+    }
+  }
+
+  function showHomePage() {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    setTimeout(() => {
+      if (resultsView) resultsView.style.display = "none";
+      if (discoverView) discoverView.style.display = "none";
+    }, 450);
+  }
+
+  // --- Card Triggers ---
   if (existingCard) {
-    existingCard.addEventListener("click", () => smoothScrollTo(resultsView));
+    existingCard.addEventListener("click", showResultsPortal);
   }
 
   if (newCard) {
-    newCard.addEventListener("click", () => smoothScrollTo(discoverView));
+    newCard.addEventListener("click", showDiscoverPortal);
   }
 
+  // --- Header Navigation Links ---
   if (navExistingBtn) {
     navExistingBtn.addEventListener("click", (e) => {
       e.preventDefault();
-      smoothScrollTo(resultsView);
+      showResultsPortal();
     });
   }
 
   if (navNewBtn) {
     navNewBtn.addEventListener("click", (e) => {
       e.preventDefault();
-      smoothScrollTo(discoverView);
+      showDiscoverPortal();
     });
   }
 
@@ -947,28 +978,37 @@ function setupNavigation() {
   if (navContactLink) {
     navContactLink.addEventListener("click", (e) => {
       e.preventDefault();
-      smoothScrollTo(contactSection || discoverView);
+      smoothScrollTo(contactSection);
     });
   }
 
   if (headerContactBtn) {
     headerContactBtn.addEventListener("click", () => {
-      smoothScrollTo(contactSection || discoverView);
+      smoothScrollTo(contactSection);
     });
   }
 
   if (verticalSideLink) {
     verticalSideLink.addEventListener("click", (e) => {
       e.preventDefault();
-      smoothScrollTo(coursesSection || discoverView);
+      smoothScrollTo(contactSection);
     });
   }
 
   if (logoBtn) {
     logoBtn.addEventListener("click", (e) => {
       e.preventDefault();
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      showHomePage();
     });
+  }
+
+  // --- Back to Home Buttons on On-Demand Portals ---
+  if (backToHomeFromResultsBtn) {
+    backToHomeFromResultsBtn.addEventListener("click", showHomePage);
+  }
+
+  if (backToHomeFromCoursesBtn) {
+    backToHomeFromCoursesBtn.addEventListener("click", showHomePage);
   }
 
   // --- Mobile Drawer Navigation Controls ---
@@ -991,7 +1031,7 @@ function setupNavigation() {
       mobileMenuToggleBtn.setAttribute("aria-expanded", "true");
     }
     document.body.style.overflow = "hidden";
-    }
+  }
 
   function closeMobileMenu() {
     if (!mobileNavDrawer) return;
@@ -1028,7 +1068,7 @@ function setupNavigation() {
     mobileNavExistingBtn.addEventListener("click", (e) => {
       e.preventDefault();
       closeMobileMenu();
-      setTimeout(() => smoothScrollTo(resultsView), 150);
+      showResultsPortal();
     });
   }
 
@@ -1036,7 +1076,7 @@ function setupNavigation() {
     mobileNavNewBtn.addEventListener("click", (e) => {
       e.preventDefault();
       closeMobileMenu();
-      setTimeout(() => smoothScrollTo(discoverView), 150);
+      showDiscoverPortal();
     });
   }
 
@@ -1052,7 +1092,7 @@ function setupNavigation() {
     mobileNavContactLink.addEventListener("click", (e) => {
       e.preventDefault();
       closeMobileMenu();
-      setTimeout(() => smoothScrollTo(contactSection || discoverView), 150);
+      setTimeout(() => smoothScrollTo(contactSection), 150);
     });
   }
 

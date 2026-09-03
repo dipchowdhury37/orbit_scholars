@@ -3365,3 +3365,72 @@ html, body {
     font-size: 0.82rem;
   }
 }
+
+/* ==========================================================================
+   ON-DEMAND PORTAL & 3-SECTION HOMEPAGE STYLING
+   ========================================================================== */
+.contact-home-section {
+  padding: 5rem 2rem 6rem;
+}
+
+.on-demand-portal {
+  animation: fadeInPortal 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes fadeInPortal {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.portal-back-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 2rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--color-card-border);
+}
+
+.portal-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.65rem 1.25rem;
+  border-radius: 9999px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-card-border);
+  color: var(--color-text);
+  font-family: var(--font-heading);
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  transition: all 0.25s var(--ease-smooth);
+}
+
+.portal-back-btn:hover {
+  border-color: var(--color-emerald);
+  color: var(--color-emerald);
+  background: var(--color-surface-translucent);
+  transform: translateX(-4px);
+  box-shadow: 0 4px 14px var(--color-emerald-glow);
+}
+
+.portal-badge-indicator {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-emerald);
+  padding: 0.4rem 0.85rem;
+  border-radius: 9999px;
+  background: rgba(5, 150, 105, 0.08);
+  border: 1px solid rgba(5, 150, 105, 0.2);
+}
