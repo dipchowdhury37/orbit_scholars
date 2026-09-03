@@ -140,154 +140,7 @@ let isLiveGoogleSheet = false;
 let currentSelectedClass = "6";
 let currentSelectedExamId = "6_w14";
 
-// ==========================================================================
-// CELESTIAL AMBIENT AUDIO SYNTHESIZER (100% Web Audio API - Zero Dependencies)
-// ==========================================================================
-const CelestialAudio = (() => {
-  let audioCtx = null;
-  let isEnabled = localStorage.getItem("orbit_audio_enabled") === "true";
-
-  function getAudioContext() {
-    if (!audioCtx) {
-      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-      if (AudioContextClass) {
-        audioCtx = new AudioContextClass();
-      }
-    }
-    if (audioCtx && audioCtx.state === "suspended") {
-      audioCtx.resume();
-    }
-    return audioCtx;
-  }
-
-  function toggle() {
-    isEnabled = !isEnabled;
-    localStorage.setItem("orbit_audio_enabled", isEnabled);
-    if (isEnabled) {
-      getAudioContext();
-      playExplosionChime(587.33); // Friendly activation chime (D5)
-    }
-    updateUI();
-    return isEnabled;
-  }
-
-  function updateUI() {
-    const btn = document.getElementById("ambientAudioBtn");
-    if (!btn) return;
-    const onIcon = btn.querySelector(".audio-on-icon");
-    const offIcon = btn.querySelector(".audio-off-icon");
-    if (isEnabled) {
-      btn.classList.add("is-active");
-      if (onIcon) onIcon.style.display = "block";
-      if (offIcon) offIcon.style.display = "none";
-      btn.title = "Celestial Audio: Enabled (Click to Mute)";
-    } else {
-      btn.classList.remove("is-active");
-      if (onIcon) onIcon.style.display = "none";
-      if (offIcon) offIcon.style.display = "block";
-      btn.title = "Celestial Audio: Muted (Click to Enable)";
-    }
-  }
-
-  // Harmonic pentatonic frequencies for each subject
-  const subjectNotes = {
-    math: 523.25,      // C5
-    chemistry: 587.33, // D5
-    biology: 659.25,   // E5
-    geography: 783.99, // G5
-    cs: 880.00,        // A5
-    economics: 1046.50 // C6
-  };
-
-  function playExplosionChime(subjectId) {
-    if (!isEnabled) return;
-    const ctx = getAudioContext();
-    if (!ctx) return;
-
-    const baseFreq = typeof subjectId === "number" ? subjectId : (subjectNotes[subjectId] || 659.25);
-    const now = ctx.currentTime;
-
-    // Harmonic crystalline bell synthesis
-    const harmonics = [1, 2.01, 3.02, 4.2];
-    const gainWeights = [0.15, 0.08, 0.04, 0.02];
-
-    harmonics.forEach((h, idx) => {
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-
-      osc.type = idx === 0 ? "sine" : "triangle";
-      osc.frequency.setValueAtTime(baseFreq * h, now);
-      osc.frequency.exponentialRampToValueAtTime(baseFreq * h * 1.05, now + 0.35);
-
-      gain.gain.setValueAtTime(gainWeights[idx], now);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.7 + idx * 0.1);
-
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-
-      osc.start(now);
-      osc.stop(now + 0.85);
-    });
-  }
-
-  function playImplosionSnap(subjectId) {
-    if (!isEnabled) return;
-    const ctx = getAudioContext();
-    if (!ctx) return;
-
-    const baseFreq = typeof subjectId === "number" ? subjectId : (subjectNotes[subjectId] || 659.25);
-    const now = ctx.currentTime;
-
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
-
-    osc.type = "sine";
-    osc.frequency.setValueAtTime(baseFreq * 0.5, now);
-    osc.frequency.exponentialRampToValueAtTime(baseFreq * 1.4, now + 0.18);
-
-    gain.gain.setValueAtTime(0.001, now);
-    gain.gain.linearRampToValueAtTime(0.12, now + 0.13);
-    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.28);
-
-    osc.connect(gain);
-    gain.connect(ctx.destination);
-
-    osc.start(now);
-    osc.stop(now + 0.3);
-  }
-
-  function playSoftClick() {
-    if (!isEnabled) return;
-    const ctx = getAudioContext();
-    if (!ctx) return;
-    const now = ctx.currentTime;
-
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
-
-    osc.type = "sine";
-    osc.frequency.setValueAtTime(1400, now);
-    osc.frequency.exponentialRampToValueAtTime(450, now + 0.05);
-
-    gain.gain.setValueAtTime(0.05, now);
-    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.05);
-
-    osc.connect(gain);
-    gain.connect(ctx.destination);
-
-    osc.start(now);
-    osc.stop(now + 0.06);
-  }
-
-  return {
-    toggle,
-    updateUI,
-    playExplosionChime,
-    playImplosionSnap,
-    playSoftClick,
-    isEnabled: () => isEnabled
-  };
-})();
+const CelestialAudio = { playExplosionChime: () => {}, playImplosionSnap: () => {}, playSoftClick: () => {} };
 
 // Canvas Orbital Background Initialization
 // Solar System Orbital Canvas with 6 Subject Icon Planets, Moons & Shooting Comets
@@ -2240,14 +2093,7 @@ function initThemeSwitcher() {
   });
 }
 
-// Initialize Celestial Audio Toggle
-function initAmbientAudio() {
-  CelestialAudio.updateUI();
-  const btn = document.getElementById("ambientAudioBtn");
-  if (btn) {
-    btn.addEventListener("click", () => {
-      CelestialAudio.toggle();
-    });
+);
   }
 }
 
@@ -2328,7 +2174,6 @@ function initBrainLottie() {
 // Initialize on DOM Ready
 document.addEventListener("DOMContentLoaded", () => {
   initThemeSwitcher();
-  initAmbientAudio();
   initBrainLottie();
   initOrbitalCanvas();
   setupNavigation();
