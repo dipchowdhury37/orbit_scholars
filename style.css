@@ -1,0 +1,163 @@
+:root{
+  --bg:#0d1020; --ink:#f4f1ea; --muted:#a9a6b8;
+  --folder:#f2b84b; --folder-dark:#d99a2b; --folder-light:#ffd57e;
+}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--ink);
+  font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+
+/* ---------- hover backgrounds ---------- */
+.bg{position:fixed;inset:0;z-index:0;transition:opacity .4s}
+.bg-layer{position:absolute;inset:0;background-size:cover;background-position:center;
+  opacity:0;transition:opacity .5s ease}
+.bg-layer.on{opacity:1}
+/* idle (no folder hovered): still photo of the center, crossfades with the GIFs */
+.bg-idle{position:absolute;inset:0;background-size:cover;background-position:center;
+  opacity:0;transition:opacity .6s ease}
+.bg-idle.ready{opacity:1}
+body.hovering .bg-idle.ready{opacity:0}
+.bg-shade{position:absolute;inset:0;
+  background:radial-gradient(ellipse at center,rgba(13,16,32,.15),rgba(13,16,32,.65))}
+body.panel-open .bg{opacity:0;pointer-events:none}
+
+/* ---------- stage ---------- */
+.stage{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:10px;padding:24px;transition:opacity .4s}
+.brand{font-size:clamp(1.6rem,3.4vw,2.6rem);letter-spacing:.06em;font-weight:700;
+  text-shadow:0 2px 20px rgba(0,0,0,.6)}
+.hint{color:var(--muted);margin-bottom:34px;text-shadow:0 1px 10px rgba(0,0,0,.7)}
+body.hovering .hint{color:#fff}
+
+.folders{display:flex;gap:clamp(18px,3vw,48px);flex-wrap:wrap;justify-content:center}
+
+/* ---------- folder card ---------- */
+.folder{position:relative;width:clamp(150px,18vw,230px);aspect-ratio:1.25;border:0;background:none;
+  cursor:pointer;perspective:700px;color:inherit;font:inherit;
+  transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .35s,filter .35s}
+.folders:hover .folder{opacity:.55;filter:saturate(.6)}
+.folders .folder:hover,.folders .folder:focus-visible{opacity:1;filter:none;transform:translateY(-12px) scale(1.06);outline:none}
+
+.f-back,.f-front,.f-tab,.f-paper{position:absolute;display:block}
+.f-back{inset:12% 0 0 0;background:var(--folder-dark);border-radius:10px 14px 14px 14px;
+  box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.f-tab{left:0;top:2%;width:42%;height:14%;background:var(--folder-dark);border-radius:10px 10px 0 0}
+.f-paper{left:6%;right:6%;top:18%;bottom:8%;background:#fffdf6;border-radius:6px;
+  transition:transform .45s ease;box-shadow:inset 0 -10px 18px rgba(0,0,0,.08)}
+.f-front{inset:24% 0 0 0;background:linear-gradient(160deg,var(--folder-light),var(--folder));
+  border-radius:6px 14px 14px 14px;transform-origin:bottom;transition:transform .5s cubic-bezier(.3,.7,.2,1);
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.4)}
+.f-name{font-weight:700;font-size:clamp(1.05rem,1.7vw,1.5rem);color:#3a2a06;letter-spacing:.02em}
+
+.folder:hover .f-paper{transform:translateY(-14%)}
+.folder:hover .f-front{transform:rotateX(-14deg)}
+.folder.opening .f-front{transform:rotateX(-70deg)}
+.folder.opening .f-paper{transform:translateY(-30%)}
+
+/* ---------- teacher panel (circular reveal from clicked folder) ---------- */
+.panel{position:fixed;inset:0;z-index:5;background:linear-gradient(135deg,#171a33,#0d1020 70%);
+  display:flex;align-items:center;justify-content:center;
+  clip-path:circle(0 at var(--ox,50%) var(--oy,50%));
+  transition:clip-path .75s cubic-bezier(.7,0,.2,1);pointer-events:none}
+.panel.show{clip-path:circle(150% at var(--ox,50%) var(--oy,50%));pointer-events:auto}
+.panel-body{text-align:center;opacity:0;transform:translateY(20px);transition:opacity .5s .45s,transform .5s .45s}
+.panel.show .panel-body{opacity:1;transform:none}
+.avatar{width:clamp(150px,22vw,240px);aspect-ratio:1;object-fit:cover;border-radius:50%;
+  border:5px solid var(--folder);box-shadow:0 0 0 10px rgba(242,184,75,.15),0 20px 50px rgba(0,0,0,.5)}
+.panel h2{margin-top:22px;font-size:clamp(1.8rem,3.6vw,3rem)}
+.soon{color:var(--muted);margin-top:8px}
+.back{position:absolute;top:22px;left:22px;padding:10px 18px;border-radius:999px;cursor:pointer;
+  border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:var(--ink);font:inherit;
+  transition:background .2s}
+.back:hover{background:rgba(255,255,255,.18)}
+body.panel-open .stage{opacity:0}
+
+@media (max-width:640px){.folders{gap:14px}.folder{width:42vw}}
+
+/* ---------- panel with presentation list ---------- */
+.panel{overflow-y:auto;align-items:flex-start}
+.panel-body{margin:auto;padding:84px 24px 48px;width:min(960px,100%)}
+.avatar{width:clamp(100px,13vw,150px)}
+.panel h2{margin-top:16px}
+.pres{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;margin-top:34px;text-align:left}
+.pcard{position:relative;padding:22px 22px 20px;border-radius:18px;cursor:pointer;font:inherit;color:inherit;text-align:left;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);
+  transition:transform .25s,border-color .25s,background .25s;
+  opacity:0;transform:translateY(24px)}
+.panel.show .pcard{opacity:1;transform:none;transition:opacity .5s calc(.6s + var(--i) * .1s),transform .5s calc(.6s + var(--i) * .1s),border-color .25s,background .25s}
+.panel.show .pcard:hover{transform:translateY(-6px);border-color:var(--folder);background:rgba(242,184,75,.1);transition-delay:0s}
+.pcard .num{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;
+  background:var(--folder);color:#3a2a06;font-weight:700;margin-bottom:12px}
+.pcard h3{margin-bottom:6px}
+.pcard p{color:var(--muted);font-size:.95rem;line-height:1.45}
+.pcard .go{display:block;margin-top:14px;color:var(--folder);font-weight:600}
+
+/* ---------- presentation viewer ---------- */
+.viewer{position:fixed;inset:0;z-index:30;background:var(--bg);
+  opacity:0;visibility:hidden;transform:scale(.96);
+  transition:opacity .45s ease,transform .45s cubic-bezier(.2,.8,.2,1),visibility 0s .45s}
+.viewer.open{opacity:1;visibility:visible;transform:none;transition:opacity .45s ease,transform .45s cubic-bezier(.2,.8,.2,1)}
+.viewer .home{font:inherit;font-size:.9rem}
+
+/* ---------- idle banner (photo of the center, light) ---------- */
+.bg-idle{background-color:#eceeed;background-image:none}
+.bg-idle::before{content:"";position:absolute;top:0;left:0;right:0;aspect-ratio:3/1;
+  background:var(--idle-img) center/100% 100% no-repeat;
+  -webkit-mask-image:linear-gradient(#000 72%,transparent);mask-image:linear-gradient(#000 72%,transparent)}
+.bg-shade{transition:opacity .5s}
+body.has-idle:not(.hovering) .bg-shade{opacity:0}
+body.has-idle .brand{display:none}                 /* the banner already shows the logo */
+body.has-idle .stage{justify-content:flex-end;padding-bottom:9vh}
+body.has-idle .hint{margin-bottom:26px;color:#4b5a55;text-shadow:none;font-weight:600;letter-spacing:.04em}
+body.has-idle.hovering .hint{color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.7)}
+body.has-idle:not(.hovering) .f-back{box-shadow:0 14px 30px rgba(40,60,50,.28)}
+
+/* ---------- Bangla typography inside presentations ---------- */
+.viewer{font-family:"Hind Siliguri","Noto Sans Bengali","Nirmala UI","Segoe UI",system-ui,sans-serif;line-height:1.5}
+.viewer *{letter-spacing:0 !important}
+.viewer .tag{text-transform:none}
+.viewer h1{line-height:1.25}
+.viewer h2{line-height:1.3}
+
+/* ---------- Cream-white theme for presentations ---------- */
+.viewer{--bg:#f6efdf;--bg2:#fffaf0;--ink:#25264a;--muted:#62637a;--accent:#b85c00;--accent2:#5a67d8;--good:#1a8f58;--bad:#d03a3a;
+  background:#f6efdf;color:#25264a}
+.viewer .slide.alt{background:radial-gradient(ellipse at 80% 90%,#efe3c8,var(--bg) 65%)}
+.viewer .slide::before{background:radial-gradient(circle,rgba(184,92,0,.07),transparent 60%)}
+.viewer .hl{color:#b85c00}
+.viewer .tag{color:#b85c00;border-color:rgba(184,92,0,.45)}
+.viewer .btn{background:#b85c00;color:#fff}
+.viewer .btn.ghost{background:rgba(37,38,74,.07);color:#25264a;border:1px solid rgba(37,38,74,.25)}
+.viewer .btn.sel{background:#1a8f58;color:#fff}
+.viewer .home{background:rgba(255,255,255,.75);border:1px solid rgba(37,38,74,.25);color:#25264a}
+.viewer .home:hover{background:#fff}
+.viewer .fs,.viewer .counter{color:#62637a}
+.viewer .dots button{background:rgba(37,38,74,.25)}
+.viewer .dots button.on{background:#b85c00}
+.viewer .progress{background:linear-gradient(90deg,#b85c00,#5a67d8)}
+.viewer .rcard,.viewer .chip,.viewer .hemi,.viewer .sumitem,.viewer .opt{background:rgba(255,255,255,.72);border:1px solid rgba(37,38,74,.16)}
+.viewer .rcard:hover{border-color:#b85c00}
+.viewer .rcard.open{background:#fff3df;border-color:#b85c00}
+.viewer .opt:hover:not(:disabled){background:#fff}
+.viewer .opt.right{background:rgba(26,143,88,.15);border-color:#1a8f58}
+.viewer .opt.wrong{background:rgba(208,58,58,.12);border-color:#d03a3a}
+.viewer .chip b,.viewer .sumitem b,.viewer .dcard .sub,.viewer .readout{color:#b85c00}
+.viewer .note,.viewer .hemi h4,.viewer .qbox .qn{color:#62637a}
+.viewer .dcard .a,.viewer .sunat{color:#3b3d63}
+.viewer .ctl input[type=range]{accent-color:#b85c00}
+.viewer .pill.day{background:#ffd166;color:#3a2600}
+.viewer .pill.night{background:#2a3470;color:#e4e8ff}
+.viewer .pill.eq{background:#bdecd3;color:#0b4a2a}
+.viewer .season.s-sum{color:#d9620a}.viewer .season.s-win{color:#2f63c8}.viewer .season.s-spr{color:#1a8f58}.viewer .season.s-aut{color:#a8780a}
+.viewer svg text{fill:#25264a}
+.viewer svg .lbl{fill:#3b3d63;stroke:#f6efdf}
+.viewer svg .lbl.hot{fill:#b85c00}
+.viewer svg .lbl.sub{fill:#62637a}
+.viewer svg .lbl.sub.hot{fill:#b85c00}
+.viewer svg [stroke="#ffd166"]{stroke:#e08a00}
+.viewer svg [fill="#ffd166"]{fill:#e08a00}
+.viewer svg [stroke="#7c8cff"]{stroke:#5a67d8}
+.viewer svg [fill="#7c8cff"]{fill:#5a67d8}
+.viewer svg line[stroke="#fff"][stroke-dasharray="5 6"]{stroke:#25264a;stroke-opacity:.45}
+.viewer .d-star{fill:#c9b07a}
+.viewer .d-ray{stroke:#f0a000}
